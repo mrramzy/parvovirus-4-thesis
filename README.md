@@ -1,14 +1,16 @@
 # Parvovirus 4 thesis
 
-Bilingual Persian/English GitHub Pages site introducing the thesis, its findings, chapter PDFs, and a related publication. Visitors can switch between light and dark themes; their language and theme preferences are saved in the browser.
+Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV4 and HTLV-I/II. It includes chapter PDFs, a sourced explanation of the Real-time PCR screening and Nested PCR confirmation workflow, and the related publication. Visitors can switch between light and dark themes; their language and theme preferences are saved in the browser.
 
 ## Contents
 
-- `index.html` — responsive Persian/English thesis overview, summary, findings, animated text summary, light/dark themes, article links, and full-PDF reader.
+- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, the sourced PCR workflow explanation, thesis findings, article links, and PDF reader.
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
 
 The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
+
+The site explains the roles of the two PCR stages using the methods chapter (printed pages 52–69) and the results chapter (printed pages 70–92); the article's Table 4 is linked as an additional source.
 
 The chapter PDFs are extracted from that public copy. Page ranges follow the thesis table of contents.
 
