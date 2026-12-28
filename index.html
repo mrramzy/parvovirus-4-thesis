@@ -524,6 +524,11 @@
       text-shadow: 0 0 32px rgb(98 230 214 / 30%);
     }
 
+    .hero-card-number.is-compact {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      letter-spacing: -0.05em;
+    }
+
     .hero-card-label {
       margin-bottom: 1.5rem;
       color: #e7eef9;
@@ -531,32 +536,60 @@
     }
 
     .mini-bars {
-      display: flex;
+      display: grid;
       height: 4.5rem;
       align-items: end;
-      justify-content: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem;
       overflow: hidden;
+      direction: ltr;
+    }
+
+    .mini-bars.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    .mini-bars[hidden],
+    .mini-bars span[hidden] {
+      display: none;
     }
 
     .mini-bars span {
       width: 0.7rem;
+      max-width: 100%;
+      justify-self: center;
       height: var(--bar);
       border-radius: 0.5rem 0.5rem 0 0;
       background: linear-gradient(180deg, var(--cyan), rgb(122 167 255 / 30%));
       box-shadow: 0 0 16px rgb(98 230 214 / 15%);
       animation: bar-pulse 1.7s ease-in-out infinite alternate;
-      animation-delay: var(--delay);
       transform-origin: bottom;
+      transition: height 700ms ease;
     }
 
     .hero-card-foot {
       display: flex;
       justify-content: space-between;
+      gap: 0.5rem;
       margin-top: 0.7rem;
       color: #91a3bd;
       direction: ltr;
       font-size: 0.68rem;
+    }
+
+    .hero-card-foot span {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .hero-card-foot.is-single {
+      justify-content: center;
+    }
+
+    .hero-card-foot.is-single span {
+      flex: 0 1 auto;
     }
 
     .section {
@@ -1870,24 +1903,22 @@
           <a class="button" href="#full-thesis" data-en="Read the full thesis">مشاهده پایان‌نامه کامل</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit"></div>
-        <div class="virus-particle virus-particle-one"></div>
-        <div class="virus-particle virus-particle-two"></div>
-        <div class="hero-card">
-          <div class="hero-card-top"><span data-en="Samples examined">نمونه‌های بررسی‌شده</span><span class="status-dot"></span></div>
-          <div class="hero-card-number">230</div>
-          <p class="hero-card-label" data-en="Blood donors">اهداکننده خون</p>
-          <div class="mini-bars">
-            <span style="--bar: 38%; --delay: 0ms"></span>
-            <span style="--bar: 60%; --delay: 120ms"></span>
-            <span style="--bar: 48%; --delay: 240ms"></span>
-            <span style="--bar: 83%; --delay: 360ms"></span>
-            <span style="--bar: 68%; --delay: 480ms"></span>
-            <span style="--bar: 100%; --delay: 600ms"></span>
-            <span style="--bar: 55%; --delay: 720ms"></span>
+      <div class="hero-art">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="virus-particle virus-particle-one" aria-hidden="true"></div>
+        <div class="virus-particle virus-particle-two" aria-hidden="true"></div>
+        <div class="hero-card" role="group" aria-label="گروه مطالعه: ۲۳۰ اهداکننده">
+          <div class="hero-card-top"><span id="hero-card-title" dir="auto">گروه مطالعه</span><span class="status-dot" aria-hidden="true"></span></div>
+          <div class="hero-card-number" id="hero-card-number" dir="ltr">230</div>
+          <p class="hero-card-label" id="hero-card-label">اهداکنندهٔ بررسی‌شده</p>
+          <div class="mini-bars" id="hero-card-chart" role="img" aria-label="دو گروه برابر، هرکدام شامل ۱۱۵ اهداکننده">
+            <span id="hero-card-bar-one" style="--bar: 100%"></span>
+            <span id="hero-card-bar-two" style="--bar: 100%"></span>
           </div>
-          <div class="hero-card-foot"><span>PARV4</span><span>HTLV-I/II</span></div>
+          <div class="hero-card-foot" id="hero-card-foot">
+            <span id="hero-card-foot-one" dir="auto">سالم · 115</span>
+            <span id="hero-card-foot-two" dir="auto">معاف‌شده · 115</span>
+          </div>
         </div>
       </div>
     </section>
@@ -2458,6 +2489,83 @@
       openalex: { name: "OpenAlex", localeName: "OpenAlex", valueId: "openalex-citation-count", statusId: "openalex-citation-status" },
       semanticScholar: { name: "Semantic Scholar", localeName: "Semantic Scholar", valueId: "semantic-scholar-citation-count", statusId: "semantic-scholar-citation-status" }
     };
+    const heroCard = document.querySelector(".hero-card");
+    const heroCardTitle = document.querySelector("#hero-card-title");
+    const heroCardNumber = document.querySelector("#hero-card-number");
+    const heroCardLabel = document.querySelector("#hero-card-label");
+    const heroCardChart = document.querySelector("#hero-card-chart");
+    const heroCardBars = [
+      document.querySelector("#hero-card-bar-one"),
+      document.querySelector("#hero-card-bar-two")
+    ];
+    const heroCardFoot = document.querySelector("#hero-card-foot");
+    const heroCardFootItems = [
+      document.querySelector("#hero-card-foot-one"),
+      document.querySelector("#hero-card-foot-two")
+    ];
+    const heroSlides = [
+      {
+        title: { fa: "گروه مطالعه", en: "Study cohort" },
+        value: "230",
+        label: { fa: "اهداکننده در دو گروه", en: "Donors in two study groups" },
+        chartLabel: {
+          fa: "از ۲۳۰ اهداکننده، ۱۱۵ نفر در هر گروه مطالعه بودند.",
+          en: "Of 230 donors, 115 were included in each study group."
+        },
+        bars: [
+          { value: 115, foot: { fa: "سالم · 115", en: "Healthy · 115" } },
+          { value: 115, foot: { fa: "معاف‌شده · 115", en: "Deferred · 115" } }
+        ]
+      },
+      {
+        title: { fa: "غربالگری Real-time PCR", en: "Real-time PCR screening" },
+        value: "15 / 115",
+        label: { fa: "نمونهٔ مثبت در غربالگری", en: "Screen-positive samples" },
+        chartLabel: {
+          fa: "از ۱۱۵ اهداکنندهٔ مشکوک، ۱۵ نمونه (۱۳٪) مثبت و ۱۰۰ نمونه (۸۷٪) منفی بودند.",
+          en: "Among 115 suspected donors, 15 samples (13.0%) were positive and 100 (87.0%) were negative."
+        },
+        bars: [
+          { value: 15, foot: { fa: "مثبت · 15 (13٪)", en: "Positive · 15 (13.0%)" } },
+          { value: 100, foot: { fa: "منفی · 100 (87٪)", en: "Negative · 100 (87.0%)" } }
+        ]
+      },
+      {
+        title: { fa: "تأیید با Nested PCR", en: "Nested PCR confirmation" },
+        value: "3 / 15",
+        label: { fa: "نمونهٔ مثبت از غربالگری‌های مثبت", en: "Nested-PCR positives among screening positives" },
+        chartLabel: {
+          fa: "از ۱۵ نمونهٔ مثبت در Real-time PCR، سه نمونه (۲۰٪) در Nested PCR مثبت و ۱۲ نمونه (۸۰٪) تأیید نشدند.",
+          en: "Of the 15 Real-time PCR-positive samples, 3 (20.0%) were Nested-PCR-positive and 12 (80.0%) were not confirmed."
+        },
+        bars: [
+          { value: 3, foot: { fa: "تأیید · 3", en: "Confirmed · 3" } },
+          { value: 12, foot: { fa: "تأییدنشده · 12", en: "Not confirmed · 12" } }
+        ]
+      },
+      {
+        title: { fa: "دو مرحلهٔ آزمایش", en: "Two assay stages" },
+        value: "13 → 2",
+        label: {
+          fa: "در زیرگروه ۹۰نفری HTLV-I/II مثبت",
+          en: "Among 90 HTLV-I/II-confirmed donors"
+        },
+        chartLabel: {
+          fa: "در میان ۹۰ اهداکنندهٔ HTLV-I/II مثبت، ۱۳ نمونه (۱۴٫۴٪) در Real-time PCR مثبت و دو هم‌ابتلایی (۲٫۲٪) در Nested PCR تأیید شدند.",
+          en: "Among 90 HTLV-I/II-confirmed donors, 13 (14.4%) were Real-time PCR-positive and 2 co-infections (2.2%) were confirmed by Nested PCR."
+        },
+        bars: [
+          { value: 13, foot: { fa: "Real-time PCR · 13/90", en: "Real-time PCR · 13/90" } },
+          { value: 2, foot: { fa: "Nested PCR · 2/90", en: "Nested PCR · 2/90" } }
+        ]
+      },
+      {
+        key: "citations",
+        title: { fa: "استنادهای زندهٔ مقاله", en: "Live article citations" }
+      }
+    ];
+    let heroSlideOrder = shuffleHeroSlides();
+    let activeHeroSlideIndex = 0;
     let activeScene = 0;
     let timer = null;
     let currentLanguage = "fa";
@@ -2511,6 +2619,109 @@
       });
     }
 
+    function shuffleHeroSlides() {
+      const order = heroSlides.map((_, index) => index);
+      for (let index = order.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+      }
+      return order;
+    }
+
+    function getHeroSlideContent(slide) {
+      const language = currentLanguage;
+      if (slide.key !== "citations") {
+        const maximum = Math.max(...slide.bars.map((bar) => bar.value));
+        return {
+          title: slide.title[language],
+          value: slide.value,
+          label: slide.label[language],
+          chartLabel: slide.chartLabel[language],
+          bars: slide.bars.map((bar) => ({
+            percentage: (bar.value / maximum) * 100,
+            foot: bar.foot[language]
+          })),
+          foot: slide.bars.map((bar) => bar.foot[language])
+        };
+      }
+
+      const keys = Object.keys(citationMetrics);
+      const availableKeys = keys.filter((key) => citationMetrics[key].count !== null);
+      const primaryKey = availableKeys.includes("openalex") ? "openalex" : availableKeys[0];
+      const formatter = new Intl.NumberFormat(language === "en" ? "en-US" : "fa-IR");
+      const bars = availableKeys.map((key) => ({
+        key,
+        value: citationMetrics[key].count,
+        source: citationSources[key].name
+      }));
+      const maximum = Math.max(1, ...bars.map((bar) => bar.value));
+      const chartBars = bars.map((bar) => ({
+        percentage: (bar.value / maximum) * 100,
+        foot: `${bar.source} · ${formatter.format(bar.value)}`
+      }));
+      const foot = availableKeys.length === 2
+        ? chartBars.map((bar) => bar.foot)
+        : availableKeys.length === 1
+          ? [chartBars[0].foot]
+          : [keys.every((key) => citationMetrics[key].error)
+              ? (language === "en" ? "Sources unavailable" : "منابع در دسترس نیستند")
+              : (language === "en" ? "Loading sources" : "در حال دریافت از منابع")];
+      const chartLabel = bars.length
+        ? `${bars.map((bar) => `${bar.source}: ${formatter.format(bar.value)}`).join("; ")} ${language === "en" ? "citations." : "استناد."}`
+        : (language === "en" ? "Citation data are loading or unavailable." : "داده‌های استناد در حال دریافت‌اند یا در دسترس نیستند.");
+
+      return {
+        title: slide.title[language],
+        value: primaryKey ? formatter.format(citationMetrics[primaryKey].count) : "—",
+        label: primaryKey
+          ? (language === "en"
+              ? `Article citations indexed by ${citationSources[primaryKey].name}`
+              : `استنادهای مقاله در ${citationSources[primaryKey].localeName}`)
+          : (keys.every((key) => citationMetrics[key].error)
+              ? (language === "en" ? "Live citation data unavailable" : "دادهٔ زندهٔ استناد در دسترس نیست")
+              : (language === "en" ? "Loading live citation data" : "در حال دریافت آمار زندهٔ استناد")),
+        chartLabel,
+        bars: chartBars,
+        foot
+      };
+    }
+
+    function renderHeroCard() {
+      const slide = heroSlides[heroSlideOrder[activeHeroSlideIndex]];
+      const content = getHeroSlideContent(slide);
+      heroCardTitle.textContent = content.title;
+      heroCardTitle.dir = "auto";
+      heroCardNumber.textContent = content.value;
+      heroCardNumber.classList.toggle("is-compact", content.value.length > 5);
+      heroCardLabel.textContent = content.label;
+      heroCardChart.setAttribute("aria-label", content.chartLabel);
+      heroCardChart.hidden = content.bars.length === 0;
+      heroCardChart.classList.toggle("is-single", content.bars.length === 1);
+      heroCardBars.forEach((element, index) => {
+        const bar = content.bars[index];
+        element.hidden = !bar;
+        element.style.height = bar ? `${Math.max(1.5, bar.percentage)}%` : "0%";
+      });
+      heroCardFoot.classList.toggle("is-single", content.foot.length === 1);
+      heroCardFootItems.forEach((element, index) => {
+        const label = content.foot[index] || "";
+        element.textContent = label;
+        element.dir = "auto";
+        element.hidden = !label;
+      });
+      heroCard.setAttribute("aria-label", `${content.title}: ${content.value}. ${content.label}`);
+    }
+
+    function advanceHeroCard() {
+      activeHeroSlideIndex += 1;
+      if (activeHeroSlideIndex >= heroSlideOrder.length) {
+        heroSlideOrder = shuffleHeroSlides();
+        activeHeroSlideIndex = 0;
+      }
+      renderHeroCard();
+      isolateLtrRuns();
+    }
+
     function updateStoryToggle() {
       let label;
       if (timer) {
@@ -2560,6 +2771,7 @@
             : `به‌روزرسانی: ${checkedAt}`;
         }
       });
+      renderHeroCard();
       isolateLtrRuns();
     }
 
@@ -2675,6 +2887,11 @@
 
     applyTheme(window.localStorage.getItem("parv4-theme"));
     applyLanguage(window.localStorage.getItem("parv4-language"));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setInterval(() => {
+        if (!document.hidden) advanceHeroCard();
+      }, 7500);
+    }
     loadCitationMetric("openalex", "https://api.openalex.org/works/W4388009574?select=id,cited_by_count,doi", "cited_by_count");
     loadCitationMetric("semanticScholar", "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.heliyon.2023.e21406?fields=citationCount", "citationCount");
   </script>

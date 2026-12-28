@@ -4,7 +4,7 @@ Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV
 
 ## Contents
 
-- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, accessible section-guidance popovers, isolated left-to-right terms in Persian text, a six-frame research summary, the sourced PCR workflow explanation, thesis findings, article links, and PDF reader.
+- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, accessible section-guidance popovers, isolated left-to-right terms in Persian text, a randomly ordered hero card for documented thesis results and live citation counts, a six-frame research summary, the sourced PCR workflow explanation, thesis findings, article links, and PDF reader.
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
 - `assets/` — selected thesis figure/table extracts and the original published article phylogenetic figure.
