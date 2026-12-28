@@ -2475,6 +2475,42 @@
       element.dataset.faTitle = element.getAttribute("title");
     });
 
+    function isolateLtrRuns(root = document.body) {
+      if (currentLanguage !== "fa") return;
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || !/[A-Za-z0-9]/.test(node.data) || parent.closest('[dir="ltr"], [lang|="en"], script, style, code, pre, textarea, svg, bdi')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      const ltrRun = /[([{]?[A-Za-z0-9](?:[A-Za-z0-9 \t.,:/+%×=<>–—-]*[A-Za-z0-9])?[)\]}.,;:!?]?/g;
+      textNodes.forEach((node) => {
+        const text = node.data;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+        while ((match = ltrRun.exec(text)) !== null) {
+          if (match.index > lastIndex) fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+          const isolate = document.createElement("bdi");
+          isolate.dir = "ltr";
+          isolate.textContent = match[0];
+          fragment.append(isolate);
+          lastIndex = ltrRun.lastIndex;
+        }
+        ltrRun.lastIndex = 0;
+        if (lastIndex === 0) return;
+        if (lastIndex < text.length) fragment.append(document.createTextNode(text.slice(lastIndex)));
+        node.parentNode.replaceChild(fragment, node);
+      });
+    }
+
     function updateStoryToggle() {
       let label;
       if (timer) {
@@ -2524,6 +2560,7 @@
             : `به‌روزرسانی: ${checkedAt}`;
         }
       });
+      isolateLtrRuns();
     }
 
     async function loadCitationMetric(key, url, field) {
