@@ -16,7 +16,9 @@ The chapter PDFs are extracted from that public copy. Page ranges follow the the
 
 The article is linked to its official PubMed Central page and PDF rather than copied into this repository. PubMed Central lists it under the CC BY-NC-ND 4.0 license.
 
-> The thesis abstract reports 2/90 PARV4-positive samples (2.2%); the related 2023 article reports 13/90 (14.4%). The site identifies these as separate source-specific results.
+The assay stages and denominators are shown separately: the article reports 15 qPCR-positive samples among 115 HTLV-I/II-suspected donors, including 13/90 HTLV-I/II-confirmed and 2/25 HTLV-I/II-negative donors. The thesis results describe three Nested-PCR-positive samples that were sequenced; two were HTLV-I/II-positive, giving 2/90 confirmed coinfections (2.2%). These are screening and confirmation counts, not contradictory results.
+
+The article additionally reports assay quality-control and analytical validation, including specificity, sensitivity, and intra-/inter-assay repeatability.
 
 ## GitHub Pages
 
