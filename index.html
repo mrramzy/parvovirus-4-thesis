@@ -1086,6 +1086,111 @@
       font-size: 0.8rem;
     }
 
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .visual-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 1.1rem;
+      overflow: hidden;
+    }
+
+    .visual-card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
+    }
+
+    .visual-card p {
+      margin-bottom: 0.7rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .visual-frame {
+      display: grid;
+      min-height: 12rem;
+      place-items: center;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: #fff;
+    }
+
+    .visual-image {
+      display: block;
+      width: 100%;
+      max-height: 30rem;
+      object-fit: contain;
+    }
+
+    .visual-image-short {
+      max-height: 15rem;
+    }
+
+    .visual-frame-short {
+      min-height: 0;
+      padding: 0.5rem;
+    }
+
+    .visual-credit {
+      margin-top: auto;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .visual-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .visual-table-wrap {
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: rgb(255 255 255 / 3%);
+    }
+
+    .visual-table {
+      width: 100%;
+      min-width: 35rem;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .visual-table th,
+    .visual-table td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .visual-table thead th {
+      background: rgb(98 230 214 / 9%);
+      color: var(--ink);
+    }
+
+    .visual-table tbody th {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .visual-table tbody tr:last-child th,
+    .visual-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    html[dir="ltr"] .visual-table th,
+    html[dir="ltr"] .visual-table td {
+      text-align: left;
+    }
+
     .pdf-panel {
       overflow: hidden;
     }
@@ -1473,8 +1578,13 @@
       .summary-grid,
       .article-card,
       .metrics-grid,
-      .authors-grid {
+      .authors-grid,
+      .visual-grid {
         grid-template-columns: 1fr;
+      }
+
+      .visual-card-wide {
+        grid-column: auto;
       }
 
       .assay-grid {
@@ -1542,6 +1652,7 @@
       <nav class="nav" aria-label="ناوبری اصلی" data-en-aria="Main navigation">
         <a href="#summary" data-en="Overview">چکیده</a>
         <a href="#findings" data-en="Findings">یافته‌ها</a>
+        <a href="#visuals" data-en="Figures &amp; tables">شکل‌ها و جدول‌ها</a>
         <a href="#chapters" data-en="Chapters">فصل‌ها</a>
         <a href="#article" data-en="Article">مقاله</a>
         <a href="#metrics" data-en="Metrics">شاخص‌ها</a>
@@ -1652,6 +1763,133 @@
         </article>
       </div>
       <p class="source-note"><span data-en="Sources for these findings:">منابع این یافته‌ها:</span> <a href="chapters/chapter-06.pdf" target="_blank" rel="noopener"><span data-en="Chapter 6: Methods (pp. 52–69)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</span></a><span data-en=", ">، </span><a href="chapters/chapter-07.pdf" target="_blank" rel="noopener"><span data-en="Chapter 7: Results (pp. 70–92)">فصل ۷: نتایج (ص. ۷۰–۹۲)</span></a><span data-en=", ">، </span><a href="chapters/chapter-08.pdf" target="_blank" rel="noopener"><span data-en="Chapter 8: Discussion and conclusion (pp. 93–98)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</span></a><span data-en=", and "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer"><span data-en="Table 4 of the published article">جدول ۴ مقالهٔ منتشرشده</span></a>. <span data-en="13/90 is the qPCR-positive count; 2/90 is the Nested-PCR-confirmed co-infection count.">۱۳/۹۰ شمار qPCR-positive و ۲/۹۰ شمار هم‌ابتلایی تأییدشده با Nested PCR است.</span></p>
+    </section>
+
+    <section class="shell section" id="visuals">
+      <div class="section-heading">
+        <div>
+          <span class="kicker" data-en="Original study visuals">تصاویر و داده‌های اصلی پژوهش</span>
+          <h2 data-en="Figures, graphs, and tables">نمودارها، شکل‌ها و جدول‌ها</h2>
+        </div>
+        <p data-en="I selected figures and tables from my thesis and published article. Each item is credited and links back to its source.">چند نمونه از شکل‌ها و جدول‌های پایان‌نامه و مقاله‌ام را انتخاب کرده‌ام؛ برای هر مورد، منبع و پیوند به نسخه اصلی را گذاشته‌ام.</p>
+      </div>
+      <div class="visual-grid">
+        <article class="glass visual-card">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/thesis-qPCR-standard-curve.png" alt="Real-time PCR amplification curves and plasmid standard curve from the thesis" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Real-time PCR amplification and standard curves">منحنی‌های تکثیر و استاندارد Real-time PCR</h3>
+          <p data-en="Thesis Figure 7-6 · Chapter 7, printed page 80. The figure shows amplification across plasmid dilutions and the standard curve.">شکل ۷-۶ پایان‌نامه · فصل ۷، صفحه چاپی ۸۰. منحنی تکثیر در رقت‌های پلاسمید و منحنی استاندارد را نشان می‌دهد.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="thesis-public.pdf#page=92" target="_blank" rel="noopener" data-en="Open source page">بازکردن صفحه اصلی</a>
+          </div>
+          <span class="visual-credit" data-en="Source: my public thesis, Chapter 7.">منبع: نسخه عمومی پایان‌نامه‌ام، فصل ۷.</span>
+        </article>
+
+        <article class="glass visual-card">
+          <div class="visual-frame visual-frame-short">
+            <img class="visual-image visual-image-short" src="assets/thesis-nested-pcr-gel.png" alt="Agarose-gel electrophoresis image for Nested PCR products" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Nested PCR gel electrophoresis">الکتروفورز محصول Nested PCR</h3>
+          <p data-en="Thesis Figure 7-7 · Chapter 7, printed page 89. The original caption identifies the control and sample lanes.">شکل ۷-۷ پایان‌نامه · فصل ۷، صفحه چاپی ۸۹. راهنمای اصلی، ستون کنترل و نمونه‌ها را مشخص می‌کند.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="thesis-public.pdf#page=101" target="_blank" rel="noopener" data-en="Open source page">بازکردن صفحه اصلی</a>
+          </div>
+          <span class="visual-credit" data-en="Source: my public thesis, Chapter 7.">منبع: نسخه عمومی پایان‌نامه‌ام، فصل ۷.</span>
+        </article>
+
+        <article class="glass visual-card">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/thesis-sequencing-chromatograms.png" alt="Sanger sequencing chromatograms for three Nested-PCR-positive PARV4 samples" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Sanger sequencing chromatograms">کروماتوگرام‌های توالی‌یابی سنگر</h3>
+          <p data-en="Thesis Figure 7-8 · Chapter 7, printed page 89. These are the three Nested-PCR-positive products selected for sequencing.">شکل ۷-۸ پایان‌نامه · فصل ۷، صفحه چاپی ۸۹. سه محصول مثبت Nested PCR که برای توالی‌یابی انتخاب شدند.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="thesis-public.pdf#page=101" target="_blank" rel="noopener" data-en="Open source page">بازکردن صفحه اصلی</a>
+          </div>
+          <span class="visual-credit" data-en="Source: my public thesis, Chapter 7.">منبع: نسخه عمومی پایان‌نامه‌ام، فصل ۷.</span>
+        </article>
+
+        <article class="glass visual-card">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/thesis-phylogenetic-tree.png" alt="Thesis phylogenetic tree with the study's PARV4 sequences highlighted near genotype 2" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Thesis phylogenetic tree">درخت فیلوژنتیک پایان‌نامه</h3>
+          <p data-en="Thesis Figure 7-10 · Chapter 7, printed page 92. The study sequences cluster near PARV4 genotype 2.">شکل ۷-۱۰ پایان‌نامه · فصل ۷، صفحه چاپی ۹۲. توالی‌های این پژوهش در نزدیکی ژنوتایپ ۲ PARV4 قرار گرفته‌اند.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="thesis-public.pdf#page=104" target="_blank" rel="noopener" data-en="Open source page">بازکردن صفحه اصلی</a>
+          </div>
+          <span class="visual-credit" data-en="Source: my public thesis, Chapter 7.">منبع: نسخه عمومی پایان‌نامه‌ام، فصل ۷.</span>
+        </article>
+
+        <article class="glass visual-card">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/thesis-intra-assay-table.png" alt="Thesis table of real-time PCR internal-control cycle-threshold values for 15 donor samples" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Internal-control repeatability table">جدول تکرارپذیری کنترل داخلی</h3>
+          <p data-en="Thesis Chapter 7, printed page 84. The table reports cycle-threshold values for the internal BMV control during assay repeatability testing.">فصل ۷ پایان‌نامه، صفحه چاپی ۸۴. جدول، مقادیر CT کنترل داخلی BMV را در آزمون تکرارپذیری گزارش می‌کند.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="thesis-public.pdf#page=96" target="_blank" rel="noopener" data-en="Open source page">بازکردن صفحه اصلی</a>
+          </div>
+          <span class="visual-credit" data-en="Source: my public thesis, Chapter 7.">منبع: نسخه عمومی پایان‌نامه‌ام، فصل ۷.</span>
+        </article>
+
+        <article class="glass visual-card">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/article-phylogenetic-tree.jpg" alt="Published article's partial phylogenetic tree of PARV4 VP2 sequences" loading="lazy" decoding="async">
+          </div>
+          <h3 data-en="Published article · Figure 1">مقاله منتشرشده · شکل ۱</h3>
+          <p data-en="The article's phylogenetic tree compares the study sequences with reference PARV4 sequences and places them near genotype 2.">درخت فیلوژنتیک مقاله، توالی‌های پژوهش را با توالی‌های مرجع PARV4 مقایسه می‌کند و نزدیکی به ژنوتایپ ۲ را نشان می‌دهد.</p>
+          <div class="visual-actions">
+            <a class="button button-small" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10637982/figure/fig1/" target="_blank" rel="noopener noreferrer" data-en="Open original figure">مشاهده شکل اصلی مقاله</a>
+          </div>
+          <span class="visual-credit" data-en="Ramezany et al., Heliyon (2023), Figure 1, DOI 10.1016/j.heliyon.2023.e21406 · CC BY-NC-ND 4.0.">Ramezany و همکاران، Heliyon (2023)، شکل ۱، DOI: 10.1016/j.heliyon.2023.e21406 · مجوز CC BY-NC-ND 4.0.</span>
+        </article>
+
+        <article class="glass visual-card visual-card-wide">
+          <span class="metric-provider" data-en="Published article · Table 4">مقاله منتشرشده · جدول ۴</span>
+          <h3 data-en="Selected Real-time PCR counts">خلاصه شمارش‌های Real-time PCR</h3>
+          <p data-en="Selected total counts from the article's Table 4. These are screening results, not Nested-PCR confirmations.">گزیده‌ای از شمارش‌های کلی جدول ۴ مقاله؛ این نتایج مربوط به غربالگری‌اند، نه تأیید با Nested PCR.</p>
+          <div class="visual-table-wrap">
+            <table class="visual-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Study group">گروه بررسی‌شده</th>
+                  <th scope="col" data-en="Real-time PCR positive">مثبت در Real-time PCR</th>
+                  <th scope="col" data-en="Real-time PCR negative">منفی در Real-time PCR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-en="HTLV-I/II-suspected donors (n=115)">اهداکنندگان مشکوک به HTLV-I/II (n=115)</th>
+                  <td>15 (13.0%)</td>
+                  <td>100 (87.0%)</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-en="Western blot-confirmed HTLV-I/II (n=90)">HTLV-I/II تأییدشده با Western blot (n=90)</th>
+                  <td>13 (14.4%)</td>
+                  <td>77 (85.6%)</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-en="Western blot-negative subgroup (n=25)">زیرگروه منفی در Western blot (n=25)</th>
+                  <td>2 (8.0%)</td>
+                  <td>23 (92.0%)</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-en="Healthy donors (n=115)">اهداکنندگان سالم (n=115)</th>
+                  <td>0 (0%)</td>
+                  <td>115 (100%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visual-actions">
+            <a class="button button-small" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10637982/table/tbl4/" target="_blank" rel="noopener noreferrer" data-en="Open the full published table">مشاهده جدول کامل در PMC</a>
+            <a class="button button-small" href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer">DOI · 10.1016/j.heliyon.2023.e21406</a>
+          </div>
+          <span class="visual-credit" data-en="Source: Ramezany et al., Heliyon 9(11), e21406 (2023), Table 4 · CC BY-NC-ND 4.0.">منبع: Ramezany و همکاران، Heliyon 9(11), e21406 (2023)، جدول ۴ · مجوز CC BY-NC-ND 4.0.</span>
+        </article>
+      </div>
     </section>
 
     <section class="shell section" id="video-summary">

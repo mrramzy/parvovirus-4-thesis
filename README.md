@@ -7,6 +7,7 @@ Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV
 - `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, the sourced PCR workflow explanation, thesis findings, article links, and PDF reader.
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
+- `assets/` — selected thesis figure/table extracts and the original published article phylogenetic figure.
 
 The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
 
@@ -21,6 +22,10 @@ The article is linked to its official PubMed Central page and PDF rather than co
 The assay stages and denominators are shown separately: the article reports 15 qPCR-positive samples among 115 HTLV-I/II-suspected donors, including 13/90 HTLV-I/II-confirmed and 2/25 HTLV-I/II-negative donors. The thesis results describe three Nested-PCR-positive samples that were sequenced; two were HTLV-I/II-positive, giving 2/90 confirmed coinfections (2.2%). These are screening and confirmation counts, not contradictory results.
 
 The article additionally reports assay quality-control and analytical validation, including specificity, sensitivity, and intra-/inter-assay repeatability.
+
+## Figures and tables
+
+The visual gallery includes selected figures and a repeatability table from the public thesis, linked to their original PDF pages. It also reproduces the article's Figure 1 without modification and attributes the source under CC BY-NC-ND 4.0. The article Table 4 card is a clearly labeled selection of total qPCR counts, links to the full PMC table, and keeps screening counts separate from Nested-PCR confirmations.
 
 ## Live article and journal metrics
 
