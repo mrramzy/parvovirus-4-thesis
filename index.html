@@ -183,6 +183,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.25rem;
+      direction: ltr;
     }
 
     .brand {
@@ -218,6 +219,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
+      direction: ltr;
     }
 
     .nav a {
@@ -227,6 +229,10 @@
       font-size: 0.83rem;
       text-decoration: none;
       transition: color 180ms ease, background 180ms ease;
+    }
+
+    :root:lang(fa) .nav a {
+      direction: rtl;
     }
 
     .nav a:hover {
@@ -1649,10 +1655,6 @@
       .top-actions {
         position: absolute;
         top: 0.5rem;
-        left: 0;
-      }
-
-      html[dir="ltr"] .top-actions {
         right: 0;
         left: auto;
       }
