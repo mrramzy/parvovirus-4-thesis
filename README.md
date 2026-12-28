@@ -8,7 +8,7 @@ Bilingual Persian/English GitHub Pages site introducing the thesis, its findings
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
 
-The public thesis copy has the contact number in the consent-form appendix and descriptive PDF metadata removed. Printed names remain visible. The original local source was not changed or included.
+The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
 
 The chapter PDFs are extracted from that public copy. Page ranges follow the thesis table of contents.
 
