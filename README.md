@@ -8,6 +8,7 @@ Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
 - `assets/` — selected thesis figure/table extracts and the original published article phylogenetic figure.
+- `assets/fonts/` — locally hosted Vazirmatn and Parastoo WOFF2 subsets, with SIL Open Font License notices. Persian body text uses Vazirmatn, Persian headings use Parastoo, and English prefers Aptos with system-font fallbacks.
 
 The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
 

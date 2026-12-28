@@ -9,9 +9,36 @@
   <meta property="og:description" content="در این سایت یافته‌های پایان‌نامه‌ام، فصل‌ها و مقاله مرتبط را معرفی می‌کنم.">
   <title>Hooman Ramezany | پایان‌نامه PARV4</title>
   <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/vazirmatn-arabic.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200F, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+
+    @font-face {
+      font-family: "Vazirmatn";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/vazirmatn-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: "Parastoo";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/parastoo-arabic.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200F, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+
     :root {
       color-scheme: dark;
-      font-family: Tahoma, "Segoe UI", sans-serif;
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
       color: #eef4ff;
       background: #08111f;
       --page: #08111f;
@@ -27,6 +54,20 @@
       --violet: #ad8bff;
       --gold: #ffd58a;
       --radius: 1.4rem;
+    }
+
+    :lang(en) {
+      font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+    }
+
+    :lang(fa) {
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+    }
+
+    :root:lang(fa) h1,
+    :root:lang(fa) h2,
+    :root:lang(fa) h3 {
+      font-family: "Parastoo", "Vazirmatn", Tahoma, sans-serif;
     }
 
     :root[data-theme="light"] {
@@ -1493,6 +1534,12 @@
       }
     }
 
+    @media (min-width: 841px) and (max-width: 1100px) {
+      .hero-art .orbit {
+        width: 20rem;
+      }
+    }
+
     @media (max-width: 680px) {
       html {
         scroll-padding-top: 5.5rem;
@@ -1626,6 +1673,65 @@
 
       .pdf-frame {
         min-height: 65vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .shell {
+        width: min(100% - 1rem, 1160px);
+      }
+
+      .hero {
+        padding-block: 2.5rem 1.5rem;
+      }
+
+      .hero-art {
+        min-height: 14rem;
+      }
+
+      .hero-card {
+        width: min(90%, 16.5rem);
+        padding: 1rem;
+      }
+
+      .orbit {
+        width: min(16rem, 82vw);
+      }
+
+      .section {
+        padding-block: 2.6rem;
+      }
+
+      .section-heading {
+        margin-bottom: 1.35rem;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.4rem, 7vw, 1.8rem);
+      }
+
+      .summary-copy,
+      .summary-note,
+      .assay-card,
+      .finding,
+      .reel,
+      .visual-card,
+      .chapter-card {
+        padding: 1rem;
+      }
+
+      .chapter-card {
+        min-height: 10rem;
+      }
+
+      .reel-stage {
+        min-height: 19rem;
+        padding: 1rem;
+      }
+
+      .button {
+        min-height: 2.65rem;
+        padding-inline: 0.8rem;
       }
     }
 
