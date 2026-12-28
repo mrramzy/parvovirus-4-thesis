@@ -11,6 +11,8 @@ Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV
 
 The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
 
+The full public thesis and image-heavy chapters 6 and 7 use web-optimized image compression. Page counts, selectable text, and PDF links were preserved; the original thesis source remains unchanged outside this repository.
+
 The site explains the roles of the two PCR stages using the methods chapter (printed pages 52–69) and the results chapter (printed pages 70–92); the article's Table 4 is linked as an additional source.
 
 The chapter PDFs are extracted from that public copy. Page ranges follow the thesis table of contents.
