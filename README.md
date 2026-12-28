@@ -22,6 +22,12 @@ The assay stages and denominators are shown separately: the article reports 15 q
 
 The article additionally reports assay quality-control and analytical validation, including specificity, sensitivity, and intra-/inter-assay repeatability.
 
+## Live article and journal metrics
+
+The site requests the article's citation counts from OpenAlex and Semantic Scholar when a visitor opens the page. Each count is labeled with its source because databases have different coverage and may report different totals. Google Scholar does not offer a public API for reliably embedding its citation count; the page links to Google Scholar searches for the article and each author rather than claiming those searches are verified author profiles.
+
+The journal Impact Factor and quartile are not displayed as live numbers: no verified, free public API was available for this static site, and a journal quartile depends on the ranking system, subject category, and year. The page links to the publisher's Heliyon journal insights and the SCImago journal search so readers can check current source values directly.
+
 ## GitHub Pages
 
 The site is served from the repository root on the `main` branch. Chapter cards link to their corresponding PDFs; the full thesis is available in the online reader and as a download.

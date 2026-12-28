@@ -1006,6 +1006,86 @@
       text-align: right;
     }
 
+    .metrics-grid,
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .metric-card,
+    .author-card {
+      min-width: 0;
+      padding: 1.25rem;
+    }
+
+    .metric-provider,
+    .author-label {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .metric-card h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .metric-value {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--cyan);
+      direction: ltr;
+      font-size: 2rem;
+      line-height: 1.25;
+      text-align: right;
+    }
+
+    .metric-card p,
+    .author-card p {
+      min-height: 4.7rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .metric-updated {
+      display: block;
+      min-height: 1.5rem;
+      margin: 0.35rem 0 0.7rem;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .authors-grid {
+      margin-top: 1rem;
+    }
+
+    .author-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .author-card .author-label {
+      margin-bottom: 0;
+    }
+
+    .author-card strong {
+      min-height: 3.2rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .metrics-note {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
     .pdf-panel {
       overflow: hidden;
     }
@@ -1288,6 +1368,11 @@
       .chapters-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .metrics-grid,
+      .authors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 840px) {
@@ -1386,7 +1471,9 @@
       }
 
       .summary-grid,
-      .article-card {
+      .article-card,
+      .metrics-grid,
+      .authors-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1457,6 +1544,7 @@
         <a href="#findings" data-en="Findings">یافته‌ها</a>
         <a href="#chapters" data-en="Chapters">فصل‌ها</a>
         <a href="#article" data-en="Article">مقاله</a>
+        <a href="#metrics" data-en="Metrics">شاخص‌ها</a>
         <a href="#full-thesis" data-en="Full thesis">متن کامل</a>
       </nav>
       <div class="top-actions">
@@ -1751,6 +1839,74 @@
       </article>
     </section>
 
+    <section class="shell section" id="metrics">
+      <div class="section-heading">
+        <div>
+          <span class="kicker" data-en="Journal and article metrics">شاخص‌های مقاله و مجله</span>
+          <h2 data-en="Live citations and verified metric sources">استنادهای به‌روز و منابع شاخص‌ها</h2>
+        </div>
+        <p data-en="Citation counts are retrieved from their named databases when this page loads. Journal Impact Factor and quartile are different journal-level metrics with different sources and reporting years.">شمار استنادها هنگام بازشدن صفحه از پایگاه مشخص‌شده دریافت می‌شود. Impact Factor و چارک، شاخص‌های مجله‌اند و منابع و سال گزارش متفاوتی دارند.</p>
+      </div>
+      <div class="metrics-grid">
+        <article class="glass metric-card">
+          <span class="metric-provider">OpenAlex</span>
+          <h3 data-en="Article citations">استنادهای مقاله</h3>
+          <strong class="metric-value" id="openalex-citation-count" aria-live="polite">—</strong>
+          <p data-en="Live cited-by count from OpenAlex. Its coverage can differ from Google Scholar and other indexes.">شمار زندهٔ استنادها در OpenAlex؛ پوشش این پایگاه ممکن است با Google Scholar و سایر نمایه‌ها فرق کند.</p>
+          <span class="metric-updated" id="openalex-citation-status" aria-live="polite"></span>
+          <a class="button button-small" href="https://openalex.org/works/W4388009574" target="_blank" rel="noopener noreferrer" data-en="Open OpenAlex record">نمایش رکورد OpenAlex</a>
+        </article>
+        <article class="glass metric-card">
+          <span class="metric-provider">Semantic Scholar</span>
+          <h3 data-en="Article citations">استنادهای مقاله</h3>
+          <strong class="metric-value" id="semantic-scholar-citation-count" aria-live="polite">—</strong>
+          <p data-en="Live cited-by count from Semantic Scholar. Counts may differ because indexes cover different records.">شمار زندهٔ استنادها در Semantic Scholar؛ اختلاف شمارها می‌تواند از تفاوت منابع نمایه‌شده باشد.</p>
+          <span class="metric-updated" id="semantic-scholar-citation-status" aria-live="polite"></span>
+          <a class="button button-small" href="https://www.semanticscholar.org/paper/128192e649098f7a494992dd38063d1459785d09" target="_blank" rel="noopener noreferrer" data-en="Open Semantic Scholar record">نمایش رکورد Semantic Scholar</a>
+        </article>
+        <article class="glass metric-card">
+          <span class="metric-provider">Clarivate · Journal Citation Reports</span>
+          <h3 data-en="Journal Impact Factor">Impact Factor مجله</h3>
+          <strong class="metric-value" data-en="Check latest">بررسی آخرین مقدار</strong>
+          <p data-en="A journal-level metric. A verified, free public API is not available for automatically displaying the current JIF here.">این شاخص مربوط به مجله است. برای نمایش خودکار مقدار فعلی JIF، API عمومی و رایگانِ قابل‌تأییدی در دسترس نیست.</p>
+          <a class="button button-small" href="https://www.sciencedirect.com/journal/heliyon/about/insights" target="_blank" rel="noopener noreferrer" data-en="Check Heliyon journal insights">شاخص‌های Heliyon در وب‌سایت ناشر</a>
+        </article>
+        <article class="glass metric-card">
+          <span class="metric-provider">SCImago · SJR</span>
+          <h3 data-en="Journal quartile">چارک مجله (Q)</h3>
+          <strong class="metric-value" data-en="Category / year specific">وابسته به رشته و سال</strong>
+          <p data-en="Quartiles can vary by subject category, ranking system, and year. This static site cannot verify and refresh a current quartile from a public API.">چارک با رشته، سامانه رتبه‌بندی و سال تغییر می‌کند؛ این سایت ایستا امکان تأیید و به‌روزرسانی خودکار آن را از API عمومی ندارد.</p>
+          <a class="button button-small" href="https://www.scimagojr.com/journalsearch.php?q=2405-8440&amp;tip=iss" target="_blank" rel="noopener noreferrer" data-en="Search Heliyon in SCImago">جست‌وجوی Heliyon در SCImago</a>
+        </article>
+      </div>
+      <p class="metrics-note" data-en="Google Scholar does not provide a public citation API for a reliable embedded count. Use the article search below to see Google Scholar's current results; author links are searches, not verified individual profile URLs.">Google Scholar API عمومی برای نمایش قابل‌اتکای شمار استناد در سایت ارائه نمی‌کند. از جست‌وجوی مقاله در ادامه برای دیدن نتایج فعلی استفاده کنید؛ پیوندهای نویسندگان جست‌وجو هستند، نه نشانی پروفایل تأییدشده.</p>
+      <div class="button-row" style="margin-top: 0.8rem">
+        <a class="button button-primary button-small" href="https://scholar.google.com/scholar?hl=en&amp;q=%2210.1016%2Fj.heliyon.2023.e21406%22" target="_blank" rel="noopener noreferrer" data-en="Find article in Google Scholar">جست‌وجوی مقاله در Google Scholar</a>
+      </div>
+      <div class="authors-grid" aria-label="جست‌وجوی نویسندگان در Google Scholar" data-en-aria="Search article authors in Google Scholar">
+        <article class="glass author-card">
+          <span class="author-label" data-en="Article author">نویسنده مقاله</span>
+          <strong>Hooman Ramezany</strong>
+          <a class="button button-small" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Hooman+Ramezany&amp;hl=en" target="_blank" rel="noopener noreferrer" data-en="Search Google Scholar">جست‌وجو در Google Scholar</a>
+        </article>
+        <article class="glass author-card">
+          <span class="author-label" data-en="Article author">نویسنده مقاله</span>
+          <strong>Maryam Kheirandish</strong>
+          <a class="button button-small" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Maryam+Kheirandish&amp;hl=en" target="_blank" rel="noopener noreferrer" data-en="Search Google Scholar">جست‌وجو در Google Scholar</a>
+        </article>
+        <article class="glass author-card">
+          <span class="author-label" data-en="Article author">نویسنده مقاله</span>
+          <strong>Zohreh Sharifi</strong>
+          <a class="button button-small" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Zohreh+Sharifi&amp;hl=en" target="_blank" rel="noopener noreferrer" data-en="Search Google Scholar">جست‌وجو در Google Scholar</a>
+        </article>
+        <article class="glass author-card">
+          <span class="author-label" data-en="Article author">نویسنده مقاله</span>
+          <strong>Shahram Samiee</strong>
+          <a class="button button-small" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Shahram+Samiee&amp;hl=en" target="_blank" rel="noopener noreferrer" data-en="Search Google Scholar">جست‌وجو در Google Scholar</a>
+        </article>
+      </div>
+    </section>
+
     <section class="shell section" id="full-thesis">
       <div class="section-heading">
         <div>
@@ -1800,6 +1956,14 @@
     const ogDescriptionFa = ogDescriptionMeta.content;
     const pageTitleFa = document.title;
     const pageTitleEn = "Hooman Ramezany | PARV4 Thesis";
+    const citationMetrics = {
+      openalex: { count: null, checkedAt: null, error: false },
+      semanticScholar: { count: null, checkedAt: null, error: false }
+    };
+    const citationSources = {
+      openalex: { name: "OpenAlex", localeName: "OpenAlex", valueId: "openalex-citation-count", statusId: "openalex-citation-status" },
+      semanticScholar: { name: "Semantic Scholar", localeName: "Semantic Scholar", valueId: "semantic-scholar-citation-count", statusId: "semantic-scholar-citation-status" }
+    };
     let activeScene = 0;
     let timer = null;
     let currentLanguage = "fa";
@@ -1842,6 +2006,48 @@
       themeToggle.title = nextThemeLabel;
     }
 
+    function renderCitationMetrics() {
+      const locale = currentLanguage === "en" ? "en-US" : "fa-IR";
+      const numberFormatter = new Intl.NumberFormat(locale);
+      const dateFormatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
+      Object.entries(citationMetrics).forEach(([key, metric]) => {
+        const source = citationSources[key];
+        const value = document.getElementById(source.valueId);
+        const status = document.getElementById(source.statusId);
+        value.textContent = metric.count === null ? "—" : numberFormatter.format(metric.count);
+        if (metric.error) {
+          status.textContent = currentLanguage === "en"
+            ? `Could not load ${source.name}; use the source link to check its record.`
+            : `دریافت آمار از ${source.localeName} ناموفق بود؛ برای بررسی، پیوند منبع را باز کنید.`;
+        } else if (metric.count === null) {
+          status.textContent = currentLanguage === "en"
+            ? `Loading live data from ${source.name}…`
+            : `در حال دریافت آمار زنده از ${source.localeName}…`;
+        } else {
+          const checkedAt = dateFormatter.format(metric.checkedAt);
+          status.textContent = currentLanguage === "en"
+            ? `Updated ${checkedAt}`
+            : `به‌روزرسانی: ${checkedAt}`;
+        }
+      });
+    }
+
+    async function loadCitationMetric(key, url, field) {
+      try {
+        const response = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+        if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+        const data = await response.json();
+        if (!Number.isSafeInteger(data[field]) || data[field] < 0) {
+          throw new Error(`The response did not contain a valid ${field} value`);
+        }
+        citationMetrics[key] = { count: data[field], checkedAt: new Date(), error: false };
+      } catch (error) {
+        console.error(`Unable to load ${citationSources[key].name} citation count.`, error);
+        citationMetrics[key] = { count: null, checkedAt: null, error: true };
+      }
+      renderCitationMetrics();
+    }
+
     function applyLanguage(language) {
       currentLanguage = language === "en" ? "en" : "fa";
       document.documentElement.lang = currentLanguage;
@@ -1875,6 +2081,7 @@
       languageToggle.title = languageToggle.getAttribute("aria-label");
       updateStoryToggle();
       updateThemeButton();
+      renderCitationMetrics();
     }
 
     function applyTheme(theme) {
@@ -1937,6 +2144,8 @@
 
     applyTheme(window.localStorage.getItem("parv4-theme"));
     applyLanguage(window.localStorage.getItem("parv4-language"));
+    loadCitationMetric("openalex", "https://api.openalex.org/works/W4388009574?select=id,cited_by_count,doi", "cited_by_count");
+    loadCitationMetric("semanticScholar", "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.heliyon.2023.e21406?fields=citationCount", "citationCount");
   </script>
 </body>
 </html>
