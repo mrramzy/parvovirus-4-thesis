@@ -566,16 +566,99 @@
     }
 
     .section-heading h2 {
-      margin-bottom: 0.3rem;
+      margin-bottom: 0;
       font-size: clamp(1.75rem, 4vw, 2.7rem);
       letter-spacing: -0.035em;
       line-height: 1.4;
     }
 
-    .section-heading p {
-      max-width: 48ch;
-      margin-bottom: 0;
+    .section-heading > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .section-title-row {
+      position: relative;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-title-row h2 {
+      min-width: 0;
+    }
+
+    .section-help {
+      z-index: 4;
+      display: inline-block;
+      flex: 0 0 auto;
+      vertical-align: middle;
+    }
+
+    .section-help[open] {
+      z-index: 30;
+    }
+
+    .section-help > summary {
+      display: grid;
+      width: 1.5rem;
+      height: 1.5rem;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--button-bg);
       color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+      list-style: none;
+      user-select: none;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .section-help > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-help > summary::marker {
+      content: "";
+    }
+
+    .section-help > summary:hover,
+    .section-help[open] > summary {
+      border-color: rgb(98 230 214 / 46%);
+      background: rgb(98 230 214 / 9%);
+      color: var(--cyan);
+    }
+
+    .section-help > summary:focus-visible {
+      outline: 3px solid rgb(98 230 214 / 48%);
+      outline-offset: 3px;
+    }
+
+    .section-help-panel {
+      position: absolute;
+      z-index: 31;
+      top: calc(100% + 0.55rem);
+      inset-inline-start: 0;
+      width: min(22rem, calc(100vw - 2.5rem));
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--page);
+      box-shadow: 0 16px 40px rgb(0 0 0 / 32%);
+      backdrop-filter: blur(16px);
+    }
+
+    .section-help-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.8;
+      text-align: start;
     }
 
     .kicker {
@@ -1811,9 +1894,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Study overview">خلاصه پژوهش</span>
-          <h2 data-en="From research question to findings">از پرسش تا نتیجه</h2>
+          <div class="section-title-row">
+            <h2 data-en="From research question to findings">از پرسش تا نتیجه</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای خلاصه پژوهش" data-en-aria="Study overview guidance" aria-controls="summary-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="summary-help" role="note">
+                <p data-en="I briefly explain my research question, methods, main findings, and related publication.">در این بخش، پرسش پژوهش، روش‌ها، یافته‌های اصلی و مقاله مرتبط را کوتاه توضیح می‌دهم.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="I briefly explain my research question, methods, main findings, and related publication.">در این بخش، پرسش پژوهش، روش‌ها، یافته‌های اصلی و مقاله مرتبط را کوتاه توضیح می‌دهم.</p>
       </div>
       <div class="summary-grid">
         <div class="glass summary-copy">
@@ -1850,9 +1942,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Thesis findings">یافته‌های پایان‌نامه</span>
-          <h2 data-en="What the data show">آنچه در داده‌ها گزارش شد</h2>
+          <div class="section-title-row">
+            <h2 data-en="What the data show">آنچه در داده‌ها گزارش شد</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای یافته‌های پایان‌نامه" data-en-aria="Thesis findings guidance" aria-controls="findings-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="findings-help" role="note">
+                <p data-en="I report each result by test stage: qPCR screening positives are not the same as Nested PCR confirmations.">در اینجا نتایج را بر اساس مرحلهٔ آزمایش جدا می‌کنم؛ مثبت‌های غربالگری qPCR با نمونه‌های تأییدشده در Nested PCR یکی نیستند.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="I report each result by test stage: qPCR screening positives are not the same as Nested PCR confirmations.">در اینجا نتایج را بر اساس مرحلهٔ آزمایش جدا می‌کنم؛ مثبت‌های غربالگری qPCR با نمونه‌های تأییدشده در Nested PCR یکی نیستند.</p>
       </div>
       <div class="findings-grid">
         <article class="glass finding" style="--tint: #62e6d6; --glow: rgb(98 230 214 / 17%)">
@@ -1875,9 +1976,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Original study visuals">تصاویر و داده‌های اصلی پژوهش</span>
-          <h2 data-en="Figures, graphs, and tables">نمودارها، شکل‌ها و جدول‌ها</h2>
+          <div class="section-title-row">
+            <h2 data-en="Figures, graphs, and tables">نمودارها، شکل‌ها و جدول‌ها</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای نمودارها و جدول‌ها" data-en-aria="Figures and tables guidance" aria-controls="visuals-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="visuals-help" role="note">
+                <p data-en="I selected figures and tables from my thesis and published article. Each item is credited and links back to its source.">چند نمونه از شکل‌ها و جدول‌های پایان‌نامه و مقاله‌ام را انتخاب کرده‌ام؛ برای هر مورد، منبع و پیوند به نسخه اصلی را گذاشته‌ام.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="I selected figures and tables from my thesis and published article. Each item is credited and links back to its source.">چند نمونه از شکل‌ها و جدول‌های پایان‌نامه و مقاله‌ام را انتخاب کرده‌ام؛ برای هر مورد، منبع و پیوند به نسخه اصلی را گذاشته‌ام.</p>
       </div>
       <div class="visual-grid">
         <article class="glass visual-card">
@@ -2002,9 +2112,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Animated summary · no audio">خلاصه متحرک · بدون صدا</span>
-          <h2 data-en="The study in six frames">پژوهش در چند قاب</h2>
+          <div class="section-title-row">
+            <h2 data-en="The study in six frames">پژوهش در چند قاب</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای خلاصه متحرک" data-en-aria="Animated summary guidance" aria-controls="video-summary-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="video-summary-help" role="note">
+                <p data-en="Press play to start; each caption stays on screen for a few seconds.">برای پخش، دکمه را بزن؛ هر قاب چند ثانیه نمایش داده می‌شود و متن‌ها زیرنویس‌وارند.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="Press play to start; each caption stays on screen for a few seconds.">برای پخش، دکمه را بزن؛ هر قاب چند ثانیه نمایش داده می‌شود و متن‌ها زیرنویس‌وارند.</p>
       </div>
       <div class="glass reel">
         <div class="reel-head">
@@ -2014,39 +2133,39 @@
         <div class="reel-stage" id="reel-stage" aria-live="polite">
           <article class="story-scene is-active">
             <p class="story-step" data-en="01 / Research question">01 / پرسش پژوهش</p>
-            <h4 data-en="I asked: is PARV4 found in blood donors?">من این پرسش را مطرح کردم: آیا PARV4 در اهداکنندگان خون دیده می‌شود؟</h4>
-            <p data-en="And does it co-occur with HTLV-I/II markers?">و آیا حضور آن با نشانگرهای HTLV-I/II هم‌زمان است؟</p>
+            <h4 data-en="Is PARV4 detectable among blood donors?">آیا PARV4 در اهداکنندگان خون شناسایی می‌شود؟</h4>
+            <p data-en="I compared healthy donors with donors deferred after suspected HTLV-I/II screening and examined whether PARV4 and HTLV-I/II markers were detected together.">من اهداکنندگان سالم را با افرادی که پس از غربالگری مشکوک به HTLV-I/II از اهدا معاف شدند مقایسه کردم و هم‌زمانی این نشانگرها را سنجیدم.</p>
             <span class="story-stat">PARV4 × HTLV-I/II</span>
           </article>
           <article class="story-scene">
-            <p class="story-step" data-en="02 / Samples and method">02 / نمونه‌ها و روش</p>
-            <h4 data-en="I examined 230 donors">۲۳۰ اهداکننده را بررسی کردم</h4>
-            <p data-en="115 were suspected; 90 were confirmed HTLV-I/II-positive. I used PCR and sequencing to examine the samples.">۱۱۵ نفر مشکوک بودند و نتیجهٔ تأییدی ۹۰ نفر مثبت شد. نمونه‌ها را با PCR و توالی‌یابی بررسی کردم.</p>
-            <span class="story-stat" data-en="230 samples">230 نمونه</span>
+            <p class="story-step" data-en="02 / Study groups">02 / گروه‌های مطالعه</p>
+            <h4 data-en="I studied 230 donors in two groups">۲۳۰ اهداکننده را در دو گروه بررسی کردم</h4>
+            <p data-en="I included 115 healthy donors and 115 deferred after suspected HTLV-I/II screening. In the latter group, 90 were confirmed positive and 25 were negative on confirmatory testing.">۱۱۵ اهداکنندهٔ سالم و ۱۱۵ اهداکنندهٔ معاف‌شده پس از غربالگری مشکوک را بررسی کردم. در گروه دوم، ۹۰ نفر HTLV-I/II مثبت و ۲۵ نفر در آزمون تأییدی منفی بودند.</p>
+            <span class="story-stat" data-en="230 donors">۲۳۰ اهداکننده</span>
           </article>
           <article class="story-scene">
-            <p class="story-step" data-en="03 / Real-time PCR">03 / Real-time PCR</p>
-            <h4 data-en="Real-time PCR: 13 of 90">Real-time PCR: سیزده مورد از ۹۰</h4>
-            <p data-en="I found 13 qPCR-positive samples in the HTLV-I/II-confirmed group and 15 among all 115 suspected donors.">در گروه تأییدشدهٔ HTLV-I/II، ۱۳ نمونه qPCR مثبت و در کل ۱۱۵ اهداکنندهٔ مشکوک ۱۵ نمونه مثبت پیدا کردم.</p>
+            <p class="story-step" data-en="03 / Real-time PCR screening">03 / غربالگری Real-time PCR</p>
+            <h4 data-en="Screening found 15 positives among 115">در غربالگری، ۱۵ مورد از ۱۱۵ نمونه مثبت شد</h4>
+            <p data-en="Real-time PCR was positive in 15 of 115 deferred donors: 13/90 in the HTLV-I/II-confirmed group and 2/25 in the unconfirmed group. These are screening counts.">در ۱۱۵ اهداکنندهٔ مشکوک، Real-time PCR در ۱۵ نمونه مثبت شد: ۱۳ از ۹۰ فرد HTLV-I/II مثبت و ۲ از ۲۵ فردی که نتیجهٔ تأییدی آن‌ها منفی بود. این شمارش مربوط به غربالگری است.</p>
             <span class="story-stat">13 / 90 · qPCR</span>
           </article>
           <article class="story-scene">
-            <p class="story-step" data-en="04 / Thesis confirmation">04 / نتیجه پایان‌نامه</p>
-            <h4 data-en="Nested PCR confirmed two co-infections">Nested PCR: دو هم‌ابتلایی تأییدشده</h4>
-            <p data-en="I sequenced three Nested PCR-positive samples. Two were from the 90 HTLV-I/II-positive donors (2.2%). These are different test stages, not conflicting results.">سه نمونهٔ مثبت در Nested PCR را توالی‌یابی کردم؛ دو نمونه از گروه ۹۰ نفری HTLV-I/II مثبت بودند (۲٫۲٪). این نتایج مربوط به دو مرحلهٔ متفاوت آزمایش‌اند و تناقضی ندارند.</p>
+            <p class="story-step" data-en="04 / Nested PCR and sequencing">04 / Nested PCR و توالی‌یابی</p>
+            <h4 data-en="Confirmation refined the screening results">آزمون تأییدی، نتیجهٔ غربالگری را دقیق‌تر کرد</h4>
+            <p data-en="I sequenced the three Nested-PCR-positive samples. Two were from HTLV-I/II-confirmed donors, yielding 2/90 confirmed co-infections (2.2%); the sequences were closest to genotype 2.">سه نمونهٔ مثبت در Nested PCR را توالی‌یابی کردم. دو نمونه از گروه HTLV-I/II مثبت بودند و ۲ از ۹۰ هم‌ابتلایی تأییدشده (۲٫۲٪) به‌دست آمد؛ توالی‌ها به ژنوتایپ ۲ نزدیک بودند.</p>
             <span class="story-stat">2 / 90 · Nested PCR</span>
           </article>
           <article class="story-scene">
             <p class="story-step" data-en="05 / Statistical interpretation">05 / تفسیر آماری</p>
-            <h4 data-en="No significant association was observed">ارتباط معنادار مشاهده نشد</h4>
-            <p data-en="In my analysis, I did not find sufficient statistical evidence of an association between PARV4 and HTLV-I/II.">در تحلیل آماری‌ام، شواهد کافی برای ارتباط معنادار PARV4 و HTLV-I/II پیدا نکردم.</p>
+            <h4 data-en="The analysis did not detect a significant association">در تحلیل، ارتباط معناداری مشاهده نشد</h4>
+            <p data-en="I found no statistically significant association between HTLV-I/II status and PARV4 detection (P &gt; 0.05). This does not prove that no association exists.">در تحلیل من، ارتباط آماری معناداری میان وضعیت HTLV-I/II و شناسایی PARV4 به‌دست نیامد (P &gt; 0.05). این نتیجه به‌تنهایی نبودِ هرگونه ارتباط را ثابت نمی‌کند.</p>
             <span class="story-stat">P &gt; 0.05</span>
           </article>
           <article class="story-scene">
             <p class="story-step" data-en="06 / Published article">06 / مقاله منتشرشده</p>
-            <h4 data-en="The article adds assay validation">اعتبارسنجی روش تشخیص</h4>
-            <p data-en="My Heliyon article also reports quality control and assay validation, including accuracy and intra-/inter-assay repeatability.">در مقالهٔ Heliyon من، کنترل کیفی و اعتبارسنجی روش، از جمله صحت و تکرارپذیری درون‌آزمونی و بین‌آزمونی، نیز گزارش شده است.</p>
-            <span class="story-stat">QC · validation · reproducibility</span>
+            <h4 data-en="The article adds analytical validation">مقاله، ارزیابی تحلیلی روش را تکمیل کرد</h4>
+            <p data-en="In my published article, I reported quality control and tests of assay accuracy and precision, including intra- and inter-assay repeatability.">در مقالهٔ منتشرشده، کنترل کیفی و آزمون‌های صحت و دقت روش، از جمله تکرارپذیری درون‌آزمونی و بین‌آزمونی، را گزارش کردم.</p>
+            <span class="story-stat" data-en="QC · accuracy · precision">QC · صحت · دقت</span>
           </article>
         </div>
         <div class="reel-controls">
@@ -2061,9 +2180,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Read by section">مطالعه بخش‌به‌بخش</span>
-          <h2 data-en="Thesis chapters">فصل‌های پایان‌نامه</h2>
+          <div class="section-title-row">
+            <h2 data-en="Thesis chapters">فصل‌های پایان‌نامه</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای فصل‌های پایان‌نامه" data-en-aria="Thesis chapters guidance" aria-controls="chapters-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="chapters-help" role="note">
+                <p data-en="Each chapter is available as a separate PDF for online viewing or download.">هر فصل از نسخه عمومی جدا شده است و می‌توان آن را آنلاین دید یا به‌صورت PDF دریافت کرد.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="Each chapter is available as a separate PDF for online viewing or download.">هر فصل از نسخه عمومی جدا شده است و می‌توان آن را آنلاین دید یا به‌صورت PDF دریافت کرد.</p>
       </div>
       <div class="chapters-grid">
         <article class="glass chapter-card">
@@ -2155,9 +2283,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Related publication">انتشار علمی مرتبط</span>
-          <h2 data-en="A related peer-reviewed article">مقاله‌ای برآمده از همین موضوع</h2>
+          <div class="section-title-row">
+            <h2 data-en="A related peer-reviewed article">مقاله‌ای برآمده از همین موضوع</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای مقاله مرتبط" data-en-aria="Related article guidance" aria-controls="article-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="article-help" role="note">
+                <p data-en="The article and its official PDF are available through PubMed Central.">نسخه اصلی و PDF مقاله روی مخزن رسمی PubMed Central در دسترس است.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="The article and its official PDF are available through PubMed Central.">نسخه اصلی و PDF مقاله روی مخزن رسمی PubMed Central در دسترس است.</p>
       </div>
       <article class="glass article-card">
         <div>
@@ -2187,9 +2324,18 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Journal and article metrics">شاخص‌های مقاله و مجله</span>
-          <h2 data-en="Live citations and verified metric sources">استنادهای به‌روز و منابع شاخص‌ها</h2>
+          <div class="section-title-row">
+            <h2 data-en="Live citations and verified metric sources">استنادهای به‌روز و منابع شاخص‌ها</h2>
+            <details class="section-help">
+              <summary aria-label="راهنمای شاخص‌های مقاله و مجله" data-en-aria="Article and journal metrics guidance" aria-controls="metrics-help">
+                <span aria-hidden="true">!</span>
+              </summary>
+              <div class="section-help-panel" id="metrics-help" role="note">
+                <p data-en="Citation counts are retrieved from their named databases when this page loads. Journal Impact Factor and quartile are different journal-level metrics with different sources and reporting years.">شمار استنادها هنگام بازشدن صفحه از پایگاه مشخص‌شده دریافت می‌شود. Impact Factor و چارک، شاخص‌های مجله‌اند و منابع و سال گزارش متفاوتی دارند.</p>
+              </div>
+            </details>
+          </div>
         </div>
-        <p data-en="Citation counts are retrieved from their named databases when this page loads. Journal Impact Factor and quartile are different journal-level metrics with different sources and reporting years.">شمار استنادها هنگام بازشدن صفحه از پایگاه مشخص‌شده دریافت می‌شود. Impact Factor و چارک، شاخص‌های مجله‌اند و منابع و سال گزارش متفاوتی دارند.</p>
       </div>
       <div class="metrics-grid">
         <article class="glass metric-card">
@@ -2255,7 +2401,9 @@
       <div class="section-heading">
         <div>
           <span class="kicker" data-en="Complete edition">نسخه کامل</span>
-          <h2 data-en="Read the full thesis">پایان‌نامه را یک‌جا بخوانید</h2>
+          <div class="section-title-row">
+            <h2 data-en="Read the full thesis">پایان‌نامه را یک‌جا بخوانید</h2>
+          </div>
         </div>
         <a class="button button-primary" href="thesis-public.pdf" download data-en="Download full PDF">دریافت PDF کامل</a>
       </div>
