@@ -1,10 +1,10 @@
 # Parvovirus 4 thesis
 
-Persian GitHub Pages site introducing the thesis, its findings, chapter PDFs, and a related publication.
+Bilingual Persian/English GitHub Pages site introducing the thesis, its findings, chapter PDFs, and a related publication. Visitors can switch between light and dark themes; their language and theme preferences are saved in the browser.
 
 ## Contents
 
-- `index.html` — responsive thesis overview, summary, findings, animated text summary, article links, and full-PDF reader.
+- `index.html` — responsive Persian/English thesis overview, summary, findings, animated text summary, light/dark themes, article links, and full-PDF reader.
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
 
