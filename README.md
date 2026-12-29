@@ -4,13 +4,16 @@ English-default, bilingual Persian/English GitHub Pages site for Hooman Ramezany
 
 ## Contents
 
-- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, accessible section-guidance popovers, isolated left-to-right terms in Persian text, a randomly ordered hero card for documented thesis results and live citation counts, a six-frame research summary, the sourced PCR workflow explanation, thesis findings, article links, and an in-page scrollable chapter reader.
+- `index.html` — responsive Persian/English author-branded thesis site with light/dark themes, thesis findings, article links, and an in-page scrollable chapter reader. Its header links to the academic CV.
+- `cv.html` — standalone, print-friendly academic CV matching the thesis site's visual theme, with publications, experience, skills, certifications, and public academic profile links.
 - `thesis-public.pdf` — public thesis copy.
 - `chapters/` — separate PDFs for download and extracted text JSON files, loaded on demand by the chapter reader, for chapters 1–8 and references/appendices.
 - `assets/` — selected thesis figure/table extracts and the original published article phylogenetic figure.
 - `assets/fonts/` — locally hosted Vazirmatn and Parastoo WOFF2 subsets, with SIL Open Font License notices. Persian body text uses Vazirmatn, Persian headings use Parastoo, and English prefers Aptos with system-font fallbacks.
 
 The public copy retains academic attribution and documented findings. Direct contact details and descriptive PDF metadata were removed; a local scan found no email addresses, mobile numbers, or long numeric identifiers in the published PDFs. The original local source was not changed or included.
+
+The public CV displays a professional email and academic profile links. It omits the phone number, home location, and referee email addresses; references are available upon request. The CV page links back to the thesis site, and the thesis site's header links to the CV.
 
 The full public thesis and image-heavy chapters 6 and 7 use web-optimized image compression. Page counts, selectable text, and PDF links were preserved; the original thesis source remains unchanged outside this repository.
 
