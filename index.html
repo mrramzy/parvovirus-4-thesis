@@ -769,12 +769,15 @@
       top: calc(100% + 0.55rem);
       inset-inline-start: 0;
       width: min(22rem, calc(100vw - 2.5rem));
+      max-height: min(60vh, 26rem);
       padding: 0.9rem 1rem;
+      overflow-y: auto;
       border: 1px solid var(--line);
       border-radius: 1rem;
       background: var(--page);
       box-shadow: 0 16px 40px rgb(0 0 0 / 32%);
       backdrop-filter: blur(16px);
+      overscroll-behavior: contain;
     }
 
     .section-help-panel p {
@@ -787,6 +790,17 @@
 
     .section-help-panel p + p {
       margin-top: 0.55rem;
+    }
+
+    .section-help-panel .help-source-list {
+      margin: 0.35rem 0 0;
+      padding-inline-start: 1.2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section-help-panel .help-source-list li + li {
+      margin-top: 0.22rem;
     }
 
     .kicker {
@@ -2220,7 +2234,13 @@
               </summary>
               <div class="section-help-panel" id="findings-help" role="note">
                 <p data-en="Read counts by assay stage: 13/90 were positive on Real-time PCR screening, whereas 2/90 co-infections were confirmed by Nested PCR. Of three Nested-PCR-positive sequenced samples, two were in the HTLV-I/II-positive group." data-fa="نتایج را بر اساس مرحلهٔ آزمایش بخوانید: ۱۳/۹۰ در غربالگری Real-time PCR مثبت بودند؛ اما ۲/۹۰ هم‌ابتلایی با Nested PCR تأیید شد. از سه نمونهٔ Nested-PCR-positive که توالی‌یابی شدند، دو نمونه در گروه HTLV-I/II مثبت بودند.">نتایج را بر اساس مرحلهٔ آزمایش بخوانید: ۱۳/۹۰ در غربالگری Real-time PCR مثبت بودند؛ اما ۲/۹۰ هم‌ابتلایی با Nested PCR تأیید شد. از سه نمونهٔ Nested-PCR-positive که توالی‌یابی شدند، دو نمونه در گروه HTLV-I/II مثبت بودند.</p>
-                <p><span data-en="Sources: " data-fa="منابع: ">منابع: </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-06" data-en="Chapter 6: Methods (pp. 52–69)" data-fa="فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</a><span data-en=", " data-fa="، ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-07" data-en="Chapter 7: Results (pp. 70–92)" data-fa="فصل ۷: نتایج (ص. ۷۰–۹۲)">فصل ۷: نتایج (ص. ۷۰–۹۲)</a><span data-en=", " data-fa="، ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-08" data-en="Chapter 8: Discussion and conclusion (pp. 93–98)" data-fa="فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</a><span data-en=", and " data-fa=" و "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer" data-en="Table 4 of the published article" data-fa="جدول ۴ مقالهٔ منتشرشده">جدول ۴ مقالهٔ منتشرشده</a>.</p>
+                <p data-en="Sources for these findings:" data-fa="منابع این یافته‌ها:">منابع این یافته‌ها:</p>
+                <ul class="help-source-list">
+                  <li><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-06" data-en="Chapter 6: Methods (pp. 52–69)" data-fa="فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</a></li>
+                  <li><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-07" data-en="Chapter 7: Results (pp. 70–92)" data-fa="فصل ۷: نتایج (ص. ۷۰–۹۲)">فصل ۷: نتایج (ص. ۷۰–۹۲)</a></li>
+                  <li><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-08" data-en="Chapter 8: Discussion and conclusion (pp. 93–98)" data-fa="فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</a></li>
+                  <li><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer" data-en="Table 4 of the published article" data-fa="جدول ۴ مقالهٔ منتشرشده">جدول ۴ مقالهٔ منتشرشده</a></li>
+                </ul>
               </div>
             </details>
           </div>
