@@ -785,6 +785,10 @@
       text-align: start;
     }
 
+    .section-help-panel p + p {
+      margin-top: 0.55rem;
+    }
+
     .kicker {
       display: block;
       margin-bottom: 0.45rem;
@@ -857,12 +861,6 @@
       margin-bottom: 0;
       color: #c7d3e4;
       font-size: 0.86rem;
-    }
-
-    .assay-note {
-      margin-top: 0.85rem;
-      color: var(--muted);
-      font-size: 0.82rem;
     }
 
     .summary-copy {
@@ -977,12 +975,6 @@
       margin-bottom: 0;
       color: #c5d1e0;
       font-size: 0.9rem;
-    }
-
-    .source-note {
-      margin-top: 1rem;
-      color: #92a4bc;
-      font-size: 0.8rem;
     }
 
     .reel {
@@ -1833,7 +1825,6 @@
       color: var(--muted);
     }
 
-    :root[data-theme="light"] .source-note,
     :root[data-theme="light"] .footer {
       color: #5f7187;
     }
@@ -2181,6 +2172,7 @@
               </summary>
               <div class="section-help-panel" id="summary-help" role="note">
                 <p data-en="I briefly explain my research question, methods, main findings, and related publication.">در این بخش، پرسش پژوهش، روش‌ها، یافته‌های اصلی و مقاله مرتبط را کوتاه توضیح می‌دهم.</p>
+                <p data-en="The counts refer to different stages: 15/115 were Real-time PCR-positive; three samples were Nested PCR-positive, and two of those were in the HTLV-I/II-positive group." data-fa="این اعداد مربوط به دو مرحله‌اند: ۱۵ از ۱۱۵ نمونه در Real-time PCR مثبت بودند؛ سه نمونه در Nested PCR مثبت شدند و دو مورد از آن‌ها در گروه HTLV-I/II مثبت بودند.">این اعداد مربوط به دو مرحله‌اند: ۱۵ از ۱۱۵ نمونه در Real-time PCR مثبت بودند؛ سه نمونه در Nested PCR مثبت شدند و دو مورد از آن‌ها در گروه HTLV-I/II مثبت بودند.</p>
               </div>
             </details>
           </div>
@@ -2214,7 +2206,6 @@
           <p data-en="Real-time PCR-positive samples were re-tested with Nested PCR, and the resulting products were used for sequencing. Nested PCR amplifies the target in two rounds using internal primers. In this study design, the Nested PCR inner primer was also used in Real-time PCR; the methods chapter describes this choice as intended to improve accuracy and cost-efficiency.">نمونه‌های مثبت در Real-time PCR با Nested PCR دوباره بررسی شدند و از محصولات حاصل برای توالی‌یابی استفاده شد. Nested PCR هدف را در دو دور و با پرایمرهای داخلی تکثیر می‌کند. در طراحی این پژوهش، پرایمر داخلی Nested PCR در Real-time PCR نیز به‌کار رفت؛ فصل روش‌شناسی این انتخاب را با هدف افزایش دقت و صرفهٔ اقتصادی توضیح می‌دهد.</p>
         </article>
       </div>
-      <p class="assay-note" data-en="The counts refer to different stages: 15/115 were Real-time PCR-positive; three samples were Nested PCR-positive, and two of those were in the HTLV-I/II-positive group.">این اعداد مربوط به دو مرحله‌اند: ۱۵ از ۱۱۵ نمونه در Real-time PCR مثبت بودند؛ سه نمونه در Nested PCR مثبت شدند و دو مورد از آن‌ها در گروه HTLV-I/II مثبت بودند.</p>
     </section>
 
     <section class="shell section" id="findings">
@@ -2228,7 +2219,8 @@
                 <span aria-hidden="true">!</span>
               </summary>
               <div class="section-help-panel" id="findings-help" role="note">
-                <p data-en="Results are presented by assay stage; qPCR screening positives are distinct from Nested PCR confirmations.">نتایج بر اساس مرحلهٔ آزمایش تفکیک شده‌اند؛ مثبت‌های غربالگری qPCR با نمونه‌های تأییدشده در Nested PCR یکسان نیستند.</p>
+                <p data-en="Read counts by assay stage: 13/90 were positive on Real-time PCR screening, whereas 2/90 co-infections were confirmed by Nested PCR. Of three Nested-PCR-positive sequenced samples, two were in the HTLV-I/II-positive group." data-fa="نتایج را بر اساس مرحلهٔ آزمایش بخوانید: ۱۳/۹۰ در غربالگری Real-time PCR مثبت بودند؛ اما ۲/۹۰ هم‌ابتلایی با Nested PCR تأیید شد. از سه نمونهٔ Nested-PCR-positive که توالی‌یابی شدند، دو نمونه در گروه HTLV-I/II مثبت بودند.">نتایج را بر اساس مرحلهٔ آزمایش بخوانید: ۱۳/۹۰ در غربالگری Real-time PCR مثبت بودند؛ اما ۲/۹۰ هم‌ابتلایی با Nested PCR تأیید شد. از سه نمونهٔ Nested-PCR-positive که توالی‌یابی شدند، دو نمونه در گروه HTLV-I/II مثبت بودند.</p>
+                <p><span data-en="Sources: " data-fa="منابع: ">منابع: </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-06" data-en="Chapter 6: Methods (pp. 52–69)" data-fa="فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</a><span data-en=", " data-fa="، ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-07" data-en="Chapter 7: Results (pp. 70–92)" data-fa="فصل ۷: نتایج (ص. ۷۰–۹۲)">فصل ۷: نتایج (ص. ۷۰–۹۲)</a><span data-en=", " data-fa="، ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-08" data-en="Chapter 8: Discussion and conclusion (pp. 93–98)" data-fa="فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</a><span data-en=", and " data-fa=" و "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer" data-en="Table 4 of the published article" data-fa="جدول ۴ مقالهٔ منتشرشده">جدول ۴ مقالهٔ منتشرشده</a>.</p>
               </div>
             </details>
           </div>
@@ -2248,7 +2240,6 @@
           <p data-en="Nested PCR confirmed two co-infections in the HTLV-I/II-positive group; qPCR positives are screening counts, not final confirmations.">دو هم‌ابتلایی در گروه HTLV-I/II مثبت با Nested PCR تأیید شد؛ qPCR-positive ها شمارش غربالگری‌اند، نه تعداد تأیید نهایی.</p>
         </article>
       </div>
-      <p class="source-note"><span data-en="Sources for these findings:">منابع این یافته‌ها:</span> <a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-06"><span data-en="Chapter 6: Methods (pp. 52–69)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</span></a><span data-en=", ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-07"><span data-en="Chapter 7: Results (pp. 70–92)">فصل ۷: نتایج (ص. ۷۰–۹۲)</span></a><span data-en=", ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-08"><span data-en="Chapter 8: Discussion and conclusion (pp. 93–98)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</span></a><span data-en=", and "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer"><span data-en="Table 4 of the published article">جدول ۴ مقالهٔ منتشرشده</span></a>. <span data-en="13/90 is the qPCR-positive count; 2/90 is the Nested-PCR-confirmed co-infection count.">۱۳/۹۰ شمار qPCR-positive و ۲/۹۰ شمار هم‌ابتلایی تأییدشده با Nested PCR است.</span></p>
     </section>
 
     <section class="shell section" id="visuals">
