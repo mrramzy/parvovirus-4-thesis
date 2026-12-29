@@ -1,6 +1,6 @@
 # Parvovirus 4 thesis
 
-Bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV4 and HTLV-I/II. It includes chapter PDFs, a sourced explanation of the Real-time PCR screening and Nested PCR confirmation workflow, and the related publication. Visitors can switch between light and dark themes; their language and theme preferences are saved in the browser.
+English-default, bilingual Persian/English GitHub Pages site for Hooman Ramezany's thesis on PARV4 and HTLV-I/II. It includes chapter PDFs, a sourced explanation of the Real-time PCR screening and Nested PCR confirmation workflow, and the related publication. Visitors can switch between light and dark themes; their language and theme preferences are saved in the browser.
 
 ## Contents
 

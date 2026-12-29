@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-language="fa" data-theme="dark">
+<html lang="en" dir="ltr" data-language="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08111f">
-  <meta name="description" content="در این سایت پایان‌نامه‌ام درباره پاروویروس ۴ و اهداکنندگان خون را معرفی می‌کنم؛ همراه با یافته‌ها، فصل‌ها و مقاله مرتبط.">
-  <meta property="og:title" content="Hooman Ramezany | پایان‌نامه PARV4">
-  <meta property="og:description" content="در این سایت یافته‌های پایان‌نامه‌ام، فصل‌ها و مقاله مرتبط را معرفی می‌کنم.">
-  <title>Hooman Ramezany | پایان‌نامه PARV4</title>
+  <meta name="description" content="I introduce my thesis on Parvovirus 4 in blood donors, with findings, chapter PDFs, and the related publication.">
+  <meta property="og:title" content="Hooman Ramezany | PARV4 Thesis">
+  <meta property="og:description" content="I share my thesis findings, chapter PDFs, and related publication here.">
+  <title>Hooman Ramezany | PARV4 Thesis</title>
   <style>
     @font-face {
       font-family: "Vazirmatn";
@@ -2477,9 +2477,9 @@
     const ogTitleMeta = document.querySelector('meta[property="og:title"]');
     const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
     const descriptionFa = descriptionMeta.content;
-    const ogTitleFa = ogTitleMeta.content;
+    const ogTitleFa = "Hooman Ramezany | پایان‌نامه PARV4";
     const ogDescriptionFa = ogDescriptionMeta.content;
-    const pageTitleFa = document.title;
+    const pageTitleFa = "Hooman Ramezany | پایان‌نامه PARV4";
     const pageTitleEn = "Hooman Ramezany | PARV4 Thesis";
     const citationMetrics = {
       openalex: { count: null, checkedAt: null, error: false },
@@ -2568,7 +2568,7 @@
     let activeHeroSlideIndex = 0;
     let activeScene = 0;
     let timer = null;
-    let currentLanguage = "fa";
+    let currentLanguage = "en";
 
     translatable.forEach((element) => {
       element.dataset.fa = element.textContent.trim();
@@ -2792,7 +2792,7 @@
     }
 
     function applyLanguage(language) {
-      currentLanguage = language === "en" ? "en" : "fa";
+      currentLanguage = language === "fa" ? "fa" : "en";
       document.documentElement.lang = currentLanguage;
       document.documentElement.dir = currentLanguage === "en" ? "ltr" : "rtl";
       document.documentElement.dataset.language = currentLanguage;
@@ -2886,7 +2886,7 @@
     });
 
     applyTheme(window.localStorage.getItem("parv4-theme"));
-    applyLanguage(window.localStorage.getItem("parv4-language"));
+    applyLanguage(window.localStorage.getItem("parv4-language") || "en");
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.setInterval(() => {
         if (!document.hidden) advanceHeroCard();
