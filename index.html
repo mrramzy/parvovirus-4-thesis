@@ -1075,6 +1075,102 @@
       margin-top: auto;
     }
 
+    .chapter-reader {
+      width: min(50rem, calc(100vw - 2rem));
+      max-width: none;
+      max-height: min(86vh, 60rem);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.4rem;
+      background: linear-gradient(145deg, var(--glass-top), var(--glass-bottom));
+      box-shadow: 0 28px 90px rgb(0 0 0 / 42%);
+      color: var(--ink);
+      backdrop-filter: blur(28px) saturate(1.3);
+    }
+
+    .chapter-reader[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chapter-reader::backdrop {
+      background: rgb(3 8 20 / 68%);
+      backdrop-filter: blur(8px);
+    }
+
+    .chapter-reader-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-reader-index {
+      color: var(--cyan);
+      direction: ltr;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .chapter-reader-header h2 {
+      margin: 0.25rem 0 0;
+      font-size: 1.25rem;
+    }
+
+    .chapter-reader-close {
+      width: 2.7rem;
+      min-width: 2.7rem;
+      height: 2.7rem;
+      padding: 0;
+      font-size: 1.4rem;
+    }
+
+    .chapter-reader-status {
+      margin: 1rem 1.35rem 0;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      color: var(--muted);
+    }
+
+    .chapter-reader-content {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.1rem 1.35rem 1.4rem;
+      scrollbar-color: var(--blue) transparent;
+    }
+
+    .chapter-reader-page {
+      margin: 0 auto 1rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgb(255 255 255 / 3%);
+    }
+
+    .chapter-reader-page:last-child {
+      margin-bottom: 0;
+    }
+
+    .chapter-reader-page p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.98rem;
+      line-height: 2.05;
+      text-align: justify;
+      overflow-wrap: anywhere;
+    }
+
+    .chapter-reader-page p + p {
+      margin-top: 0.85rem;
+    }
+
     .supplement {
       display: flex;
       flex-wrap: wrap;
@@ -1851,6 +1947,24 @@
         min-height: 2.65rem;
         padding-inline: 0.8rem;
       }
+
+      .chapter-reader {
+        width: calc(100vw - 0.8rem);
+        max-height: calc(100vh - 0.8rem);
+        border-radius: 1rem;
+      }
+
+      .chapter-reader-header {
+        padding: 0.85rem 0.9rem;
+      }
+
+      .chapter-reader-content {
+        padding: 0.75rem;
+      }
+
+      .chapter-reader-page {
+        padding: 0.8rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2002,7 +2116,7 @@
           <p data-en="Nested PCR confirmed two co-infections in the HTLV-I/II-positive group; qPCR positives are screening counts, not final confirmations.">دو هم‌ابتلایی در گروه HTLV-I/II مثبت با Nested PCR تأیید شد؛ qPCR-positive ها شمارش غربالگری‌اند، نه تعداد تأیید نهایی.</p>
         </article>
       </div>
-      <p class="source-note"><span data-en="Sources for these findings:">منابع این یافته‌ها:</span> <a href="chapters/chapter-06.pdf" target="_blank" rel="noopener"><span data-en="Chapter 6: Methods (pp. 52–69)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</span></a><span data-en=", ">، </span><a href="chapters/chapter-07.pdf" target="_blank" rel="noopener"><span data-en="Chapter 7: Results (pp. 70–92)">فصل ۷: نتایج (ص. ۷۰–۹۲)</span></a><span data-en=", ">، </span><a href="chapters/chapter-08.pdf" target="_blank" rel="noopener"><span data-en="Chapter 8: Discussion and conclusion (pp. 93–98)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</span></a><span data-en=", and "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer"><span data-en="Table 4 of the published article">جدول ۴ مقالهٔ منتشرشده</span></a>. <span data-en="13/90 is the qPCR-positive count; 2/90 is the Nested-PCR-confirmed co-infection count.">۱۳/۹۰ شمار qPCR-positive و ۲/۹۰ شمار هم‌ابتلایی تأییدشده با Nested PCR است.</span></p>
+      <p class="source-note"><span data-en="Sources for these findings:">منابع این یافته‌ها:</span> <a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-06"><span data-en="Chapter 6: Methods (pp. 52–69)">فصل ۶: روش‌شناسی (ص. ۵۲–۶۹)</span></a><span data-en=", ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-07"><span data-en="Chapter 7: Results (pp. 70–92)">فصل ۷: نتایج (ص. ۷۰–۹۲)</span></a><span data-en=", ">، </span><a class="chapter-read-trigger" href="#chapters" data-chapter="chapter-08"><span data-en="Chapter 8: Discussion and conclusion (pp. 93–98)">فصل ۸: بحث و نتیجه‌گیری (ص. ۹۳–۹۸)</span></a><span data-en=", and "> و </span><a href="https://doi.org/10.1016/j.heliyon.2023.e21406" target="_blank" rel="noopener noreferrer"><span data-en="Table 4 of the published article">جدول ۴ مقالهٔ منتشرشده</span></a>. <span data-en="13/90 is the qPCR-positive count; 2/90 is the Nested-PCR-confirmed co-infection count.">۱۳/۹۰ شمار qPCR-positive و ۲/۹۰ شمار هم‌ابتلایی تأییدشده با Nested PCR است.</span></p>
     </section>
 
     <section class="shell section" id="visuals">
@@ -2220,7 +2334,7 @@
                 <span aria-hidden="true">!</span>
               </summary>
               <div class="section-help-panel" id="chapters-help" role="note">
-                <p data-en="Each chapter is available as a separate PDF for online viewing or download.">هر فصل از نسخه عمومی جدا شده است و می‌توان آن را آنلاین دید یا به‌صورت PDF دریافت کرد.</p>
+                <p data-en="Read each chapter in a scrollable window on this page; the separate button downloads its original PDF.">متن هر فصل در پنجره‌ای اسکرول‌پذیر همین صفحه باز می‌شود؛ دکمهٔ جداگانه، PDF اصلی را دریافت می‌کند.</p>
               </div>
             </details>
           </div>
@@ -2232,7 +2346,7 @@
           <h3 data-en="Research rationale and significance">ضرورت و اهمیت پژوهش</h3>
           <p data-en="Printed pages 1–3">صفحات چاپی ۱–۳</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-01.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-01" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-01.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2241,7 +2355,7 @@
           <h3 data-en="Problem statement">بیان مسئله</h3>
           <p data-en="Printed pages 4–7">صفحات چاپی ۴–۷</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-02.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-02" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-02.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2250,7 +2364,7 @@
           <h3 data-en="Literature review and background">مرور متون و پیشینه پژوهش</h3>
           <p data-en="Printed pages 8–36">صفحات چاپی ۸–۳۶</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-03.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-03" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-03.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2259,7 +2373,7 @@
           <h3 data-en="Objectives, questions, and variables">اهداف، پرسش‌ها و متغیرها</h3>
           <p data-en="Printed pages 37–38">صفحات چاپی ۳۷–۳۸</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-04.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-04" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-04.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2268,7 +2382,7 @@
           <h3 data-en="Study population and sampling">جامعه آماری و نمونه‌گیری</h3>
           <p data-en="Printed pages 39–40">صفحات چاپی ۳۹–۴۰</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-05.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-05" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-05.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2277,7 +2391,7 @@
           <h3 data-en="Methodology">روش‌شناسی</h3>
           <p data-en="Printed pages 41–69">صفحات چاپی ۴۱–۶۹</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-06.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-06" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-06.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2286,7 +2400,7 @@
           <h3 data-en="Results">یافته‌ها</h3>
           <p data-en="Printed pages 70–92">صفحات چاپی ۷۰–۹۲</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-07.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-07" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-07.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2295,7 +2409,7 @@
           <h3 data-en="Discussion and conclusion">بحث و نتیجه‌گیری</h3>
           <p data-en="Printed pages 93–98">صفحات چاپی ۹۳–۹۸</p>
           <div class="chapter-actions">
-            <a class="button button-small" href="chapters/chapter-08.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+            <button class="button button-small chapter-read-trigger" type="button" data-chapter="chapter-08" data-en="Read chapter">مطالعه فصل</button>
             <a class="button button-small" href="chapters/chapter-08.pdf" download data-en="Download PDF">دریافت PDF</a>
           </div>
         </article>
@@ -2306,11 +2420,25 @@
           <p data-en="Printed references pages 99–104 and appendices I–IV">منابع چاپی ۹۹–۱۰۴ و پیوست‌های I–IV</p>
         </div>
         <div class="button-row">
-          <a class="button button-small" href="chapters/references-appendices.pdf" target="_blank" rel="noopener" data-en="Open">مشاهده</a>
+          <button class="button button-small chapter-read-trigger" type="button" data-chapter="references-appendices" data-en="Read text">مطالعه متن</button>
           <a class="button button-small" href="chapters/references-appendices.pdf" download data-en="Download PDF">دریافت PDF</a>
         </div>
       </div>
     </section>
+
+    <dialog class="chapter-reader" id="chapter-reader" aria-labelledby="chapter-reader-title">
+      <div class="chapter-reader-header">
+        <div>
+          <span class="chapter-reader-index" id="chapter-reader-index"></span>
+          <h2 id="chapter-reader-title"></h2>
+        </div>
+        <button class="button chapter-reader-close" id="chapter-reader-close" type="button" aria-label="بستن پنجره" data-en-aria="Close chapter reader">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p class="chapter-reader-status" id="chapter-reader-status" role="status" aria-live="polite" hidden></p>
+      <div class="chapter-reader-content" id="chapter-reader-content" lang="fa" dir="rtl" tabindex="0" aria-label="متن فصل" data-en-aria="Chapter text"></div>
+    </dialog>
 
     <section class="shell section" id="article">
       <div class="section-heading">
@@ -2473,6 +2601,12 @@
     const translatable = [...document.querySelectorAll("[data-en]")];
     const ariaTranslatable = [...document.querySelectorAll("[data-en-aria]")];
     const titleTranslatable = [...document.querySelectorAll("[data-en-title]")];
+    const chapterReader = document.querySelector("#chapter-reader");
+    const chapterReaderIndex = document.querySelector("#chapter-reader-index");
+    const chapterReaderTitle = document.querySelector("#chapter-reader-title");
+    const chapterReaderClose = document.querySelector("#chapter-reader-close");
+    const chapterReaderStatus = document.querySelector("#chapter-reader-status");
+    const chapterReaderContent = document.querySelector("#chapter-reader-content");
     const descriptionMeta = document.querySelector('meta[name="description"]');
     const ogTitleMeta = document.querySelector('meta[property="og:title"]');
     const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
@@ -2569,6 +2703,33 @@
     let activeScene = 0;
     let timer = null;
     let currentLanguage = "en";
+    let activeChapterId = null;
+    let activeChapterTrigger = null;
+    let chapterReaderRequestId = 0;
+    let chapterReaderStatusState = "idle";
+    const chapterTextFiles = {
+      "chapter-01": "chapters/text/chapter-01.json",
+      "chapter-02": "chapters/text/chapter-02.json",
+      "chapter-03": "chapters/text/chapter-03.json",
+      "chapter-04": "chapters/text/chapter-04.json",
+      "chapter-05": "chapters/text/chapter-05.json",
+      "chapter-06": "chapters/text/chapter-06.json",
+      "chapter-07": "chapters/text/chapter-07.json",
+      "chapter-08": "chapters/text/chapter-08.json",
+      "references-appendices": "chapters/text/references-appendices.json"
+    };
+    const chapterTitles = {
+      "chapter-01": { fa: "ضرورت و اهمیت پژوهش", en: "Research rationale and significance" },
+      "chapter-02": { fa: "بیان مسئله", en: "Problem statement" },
+      "chapter-03": { fa: "مرور متون و پیشینه پژوهش", en: "Literature review and background" },
+      "chapter-04": { fa: "اهداف، پرسش‌ها و متغیرها", en: "Objectives, questions, and variables" },
+      "chapter-05": { fa: "جامعه آماری و نمونه‌گیری", en: "Study population and sampling" },
+      "chapter-06": { fa: "روش‌شناسی", en: "Methodology" },
+      "chapter-07": { fa: "یافته‌ها", en: "Results" },
+      "chapter-08": { fa: "بحث و نتیجه‌گیری", en: "Discussion and conclusion" },
+      "references-appendices": { fa: "منابع و پیوست‌ها", en: "References and appendices" }
+    };
+    const chapterTextRequests = new Map();
 
     translatable.forEach((element) => {
       element.dataset.fa = element.textContent.trim();
@@ -2584,7 +2745,7 @@
     });
 
     function isolateLtrRuns(root = document.body) {
-      if (currentLanguage !== "fa") return;
+      if (currentLanguage !== "fa" && root === document.body) return;
 
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
@@ -2617,6 +2778,116 @@
         if (lastIndex < text.length) fragment.append(document.createTextNode(text.slice(lastIndex)));
         node.parentNode.replaceChild(fragment, node);
       });
+    }
+
+    function updateChapterReaderHeader() {
+      if (!activeChapterId) return;
+      const card = activeChapterTrigger?.closest(".chapter-card");
+      const cardIndex = card?.querySelector(".chapter-index")?.textContent;
+      chapterReaderIndex.textContent = cardIndex || (activeChapterId === "references-appendices"
+        ? "SUPPLEMENT"
+        : `CHAPTER ${activeChapterId.slice(-2).toUpperCase()}`);
+      chapterReaderTitle.textContent = card?.querySelector("h3")?.textContent
+        || chapterTitles[activeChapterId][currentLanguage];
+      chapterReaderContent.querySelectorAll(".chapter-reader-page").forEach((page, pageIndex) => {
+        page.setAttribute("aria-label", currentLanguage === "en"
+          ? `Original thesis page ${pageIndex + 1}`
+          : `صفحه ${pageIndex + 1} پایان‌نامه`);
+      });
+    }
+
+    function updateChapterReaderStatus() {
+      if (chapterReaderStatusState === "idle" || chapterReaderStatusState === "ready") {
+        chapterReaderStatus.hidden = true;
+        chapterReader.removeAttribute("aria-busy");
+        return;
+      }
+
+      chapterReaderStatus.hidden = false;
+      chapterReader.setAttribute("aria-busy", chapterReaderStatusState === "loading" ? "true" : "false");
+      if (chapterReaderStatusState === "loading") {
+        chapterReaderStatus.textContent = currentLanguage === "en"
+          ? "Loading the original thesis text…"
+          : "در حال بارگذاری متن اصلی پایان‌نامه…";
+      } else {
+        chapterReaderStatus.textContent = currentLanguage === "en"
+          ? "The chapter text could not be loaded. Close this window and use Download PDF to access the original."
+          : "بارگذاری متن فصل ناموفق بود. پنجره را ببندید و برای دسترسی به نسخه اصلی، دریافت PDF را بزنید.";
+      }
+    }
+
+    function loadChapterPages(chapterId) {
+      if (!Object.prototype.hasOwnProperty.call(chapterTextFiles, chapterId)) {
+        return Promise.reject(new Error(`Unknown thesis chapter: ${chapterId}`));
+      }
+      if (chapterTextRequests.has(chapterId)) return chapterTextRequests.get(chapterId);
+
+      const request = fetch(chapterTextFiles[chapterId], { headers: { Accept: "application/json" } })
+        .then((response) => {
+          if (!response.ok) throw new Error(`Chapter text request failed with status ${response.status}`);
+          return response.json();
+        })
+        .then((documentData) => {
+          if (!Array.isArray(documentData?.pages) || !documentData.pages.length
+            || documentData.pages.some((page) => !Array.isArray(page)
+              || page.some((paragraph) => typeof paragraph !== "string"))) {
+            throw new TypeError(`Invalid chapter text data for ${chapterId}`);
+          }
+          return documentData.pages;
+        })
+        .catch((error) => {
+          chapterTextRequests.delete(chapterId);
+          throw error;
+        });
+      chapterTextRequests.set(chapterId, request);
+      return request;
+    }
+
+    function renderChapterPages(pages) {
+      const fragment = document.createDocumentFragment();
+      pages.forEach((paragraphs, pageIndex) => {
+        const page = document.createElement("section");
+        page.className = "chapter-reader-page";
+        page.setAttribute("aria-label", currentLanguage === "en"
+          ? `Original thesis page ${pageIndex + 1}`
+          : `صفحه ${pageIndex + 1} پایان‌نامه`);
+        paragraphs.forEach((text) => {
+          const paragraph = document.createElement("p");
+          paragraph.lang = "fa";
+          paragraph.dir = "auto";
+          paragraph.textContent = text;
+          page.append(paragraph);
+        });
+        fragment.append(page);
+      });
+      chapterReaderContent.replaceChildren(fragment);
+      chapterReaderContent.scrollTop = 0;
+      isolateLtrRuns(chapterReaderContent);
+    }
+
+    async function openChapterReader(trigger) {
+      const chapterId = trigger.dataset.chapter;
+      activeChapterId = chapterId;
+      activeChapterTrigger = trigger;
+      chapterReaderContent.replaceChildren();
+      chapterReaderStatusState = "loading";
+      updateChapterReaderHeader();
+      updateChapterReaderStatus();
+      chapterReader.showModal();
+      const requestId = ++chapterReaderRequestId;
+
+      try {
+        const pages = await loadChapterPages(chapterId);
+        if (requestId !== chapterReaderRequestId || !chapterReader.open) return;
+        renderChapterPages(pages);
+        chapterReaderStatusState = "ready";
+        updateChapterReaderStatus();
+      } catch (error) {
+        if (requestId !== chapterReaderRequestId || !chapterReader.open) return;
+        console.error(`Unable to open thesis text for ${chapterId}.`, error);
+        chapterReaderStatusState = "error";
+        updateChapterReaderStatus();
+      }
     }
 
     function shuffleHeroSlides() {
@@ -2824,6 +3095,8 @@
       languageToggle.title = languageToggle.getAttribute("aria-label");
       updateStoryToggle();
       updateThemeButton();
+      updateChapterReaderHeader();
+      updateChapterReaderStatus();
       renderCitationMetrics();
     }
 
@@ -2869,6 +3142,25 @@
       updateStoryToggle();
       storyToggle.setAttribute("aria-pressed", "true");
     }
+
+    document.querySelectorAll(".chapter-read-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        void openChapterReader(trigger);
+      });
+    });
+
+    chapterReaderClose.addEventListener("click", () => chapterReader.close());
+    chapterReader.addEventListener("close", () => {
+      chapterReaderRequestId += 1;
+      activeChapterId = null;
+      activeChapterTrigger = null;
+      chapterReaderStatusState = "idle";
+      chapterReader.removeAttribute("aria-busy");
+    });
+    chapterReader.addEventListener("click", (event) => {
+      if (event.target === chapterReader) chapterReader.close();
+    });
 
     languageToggle.addEventListener("click", () => {
       const nextLanguage = currentLanguage === "fa" ? "en" : "fa";

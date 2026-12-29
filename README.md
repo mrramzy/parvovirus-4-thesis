@@ -4,9 +4,9 @@ English-default, bilingual Persian/English GitHub Pages site for Hooman Ramezany
 
 ## Contents
 
-- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, accessible section-guidance popovers, isolated left-to-right terms in Persian text, a randomly ordered hero card for documented thesis results and live citation counts, a six-frame research summary, the sourced PCR workflow explanation, thesis findings, article links, and PDF reader.
+- `index.html` — responsive Persian/English author-branded site with virus-inspired visuals, light/dark themes, accessible section-guidance popovers, isolated left-to-right terms in Persian text, a randomly ordered hero card for documented thesis results and live citation counts, a six-frame research summary, the sourced PCR workflow explanation, thesis findings, article links, and an in-page scrollable chapter reader.
 - `thesis-public.pdf` — public thesis copy.
-- `chapters/` — separate PDFs for chapters 1–8 and references/appendices.
+- `chapters/` — separate PDFs for download and extracted text JSON files, loaded on demand by the chapter reader, for chapters 1–8 and references/appendices.
 - `assets/` — selected thesis figure/table extracts and the original published article phylogenetic figure.
 - `assets/fonts/` — locally hosted Vazirmatn and Parastoo WOFF2 subsets, with SIL Open Font License notices. Persian body text uses Vazirmatn, Persian headings use Parastoo, and English prefers Aptos with system-font fallbacks.
 
